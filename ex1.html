@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning Laboratory – Experiment 1</title>
+<style>
+  :root { --ink:#172033; --muted:#536174; --line:#cbd5e1; --accent:#173f70; --pale:#eef4fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eef1f5; color:var(--ink); font-family:Arial, Helvetica, sans-serif; line-height:1.48; }
+  .toolbar { position:sticky; top:0; z-index:5; display:flex; justify-content:center; gap:12px; padding:12px; background:#173f70; }
+  button { border:0; border-radius:6px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; }
+  .print { background:#fff; color:#173f70; }
+  .page { width:210mm; min-height:297mm; margin:18px auto; padding:17mm 18mm; background:#fff; box-shadow:0 2px 12px #00000018; }
+  h1 { color:#173f70; font-size:25px; margin:0 0 5px; text-align:center; }
+  .subtitle { text-align:center; color:var(--muted); margin-bottom:22px; font-size:14px; }
+  h2 { color:#173f70; font-size:19px; border-bottom:2px solid #173f70; padding-bottom:5px; margin:24px 0 12px; }
+  h3 { color:#214d79; font-size:16px; margin:17px 0 7px; }
+  p { margin:7px 0; }
+  ul,ol { margin:6px 0 10px 22px; padding:0; }
+  li { margin:3px 0; }
+  .meta { width:100%; border-collapse:collapse; margin:16px 0; }
+  .meta td { border:1px solid var(--line); padding:8px 10px; width:50%; }
+  .meta strong { color:#173f70; }
+  .callout { background:var(--pale); border-left:4px solid #316b9f; padding:10px 13px; margin:12px 0; }
+  .sub { border:1px solid var(--line); border-radius:7px; padding:12px 14px; margin:13px 0; break-inside:avoid; }
+  .tag { display:inline-block; color:#173f70; background:#e8f0f8; border-radius:4px; padding:2px 7px; font-size:11px; font-weight:bold; text-transform:uppercase; letter-spacing:.3px; }
+  pre { background:#f5f7fa; border:1px solid #dbe2ea; border-radius:5px; padding:10px 12px; white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.45 Consolas, monospace; }
+  code { font-family:Consolas, monospace; }
+  table.grid { width:100%; border-collapse:collapse; margin:10px 0; font-size:13px; }
+  table.grid th, table.grid td { border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
+  table.grid th { background:#edf3f8; color:#173f70; }
+  .footer { border-top:1px solid var(--line); margin-top:25px; padding-top:8px; color:var(--muted); font-size:11px; text-align:center; }
+  .page-break { break-before:page; }
+  @page { size:A4; margin:0; }
+  @media print {
+    body { background:#fff; }
+    .toolbar { display:none !important; }
+    .page { width:auto; min-height:0; margin:0; padding:15mm 17mm; box-shadow:none; }
+    .page + .page { break-before:page; }
+    a { color:inherit; text-decoration:none; }
+  }
+  @media screen and (max-width:850px) {
+    .page { width:100%; margin:0 auto 12px; padding:24px; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="print" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<section class="page">
+  <h1>DEEP LEARNING LABORATORY</h1>
+  <div class="subtitle">Experiment 1: Introduction to Python and NumPy for Deep Learning</div>
+  <table class="meta">
+    <tr><td><strong>Platform:</strong> Kaggle Notebooks</td><td><strong>Programming Language:</strong> Python</td></tr>
+    <tr><td><strong>Libraries:</strong> NumPy, Matplotlib</td><td><strong>Level:</strong> Beginner</td></tr>
+    <tr><td><strong>Suggested Duration:</strong> 3 sessions</td><td><strong>Experiment Number:</strong> 01</td></tr>
+  </table>
+
+  <h2>1. Aim</h2>
+  <p>To understand basic Python programming, numerical computations, arrays, vectors, matrices and tensor operations using NumPy, and to establish the mathematical and programming foundation required for Deep Learning.</p>
+
+  <h2>2. Learning Outcomes</h2>
+  <p>After completing this experiment, students will be able to:</p>
+  <ul>
+    <li>Use Kaggle Notebooks to write and execute Python programs.</li>
+    <li>Work with Python variables, data types, collections, loops and functions.</li>
+    <li>Create and manipulate NumPy arrays of different dimensions.</li>
+    <li>Perform vector, matrix and basic tensor operations.</li>
+    <li>Reshape, normalize and generate numerical data.</li>
+    <li>Explain how numerical arrays are used to represent inputs, weights and computations in a neural network.</li>
+  </ul>
+
+  <h2>3. Software and Requirements</h2>
+  <ul>
+    <li>A Kaggle account and internet access.</li>
+    <li>Kaggle Notebook with Python selected as the language.</li>
+    <li>NumPy library (available in the standard Kaggle Python environment).</li>
+    <li>Matplotlib for optional visualization.</li>
+  </ul>
+  <div class="callout"><strong>Important:</strong> GPU is not required for Experiment 1. Students should use the default CPU environment. No local installation is necessary.</div>
+
+  <h2>4. General Procedure on Kaggle</h2>
+  <ol>
+    <li>Visit <strong>https://www.kaggle.com/code</strong> and sign in.</li>
+    <li>Select <strong>New Notebook</strong>.</li>
+    <li>Confirm that the notebook uses Python.</li>
+    <li>Enter the code for each sub-experiment in a separate code cell.</li>
+    <li>Run each cell using the Run control or Shift + Enter.</li>
+    <li>Observe the output and write the result in the lab record.</li>
+    <li>Save the notebook with a meaningful name, such as <code>DL_Experiment_01</code>.</li>
+  </ol>
+
+  <h2>5. Sub-experiments</h2>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.1</span>
+    <h3>Introduction to Kaggle Notebook and Python Basics</h3>
+    <p><strong>Objective:</strong> Become familiar with the Kaggle Notebook interface and execute simple Python statements.</p>
+    <p><strong>Concepts:</strong> Code cells, output cells, comments, variables, data types, print statements and arithmetic operators.</p>
+    <p><strong>Procedure:</strong></p>
+    <ol>
+      <li>Create a new Kaggle Notebook.</li>
+      <li>Display a welcome message.</li>
+      <li>Declare variables of integer, float and string types.</li>
+      <li>Perform addition, subtraction, multiplication and division.</li>
+      <li>Use <code>type()</code> to identify variable data types.</li>
+    </ol>
+    <p><strong>Program:</strong></p>
+    <pre># Python basics
+print("Welcome to Deep Learning Laboratory")
+
+student_name = "Student"
+marks1 = 78
+marks2 = 85
+marks3 = 90
+marks4 = 72
+marks5 = 80
+
+total = marks1 + marks2 + marks3 + marks4 + marks5
+average = total / 5
+percentage = (total / 500) * 100
+
+print("Student:", student_name)
+print("Total:", total)
+print("Average:", average)
+print("Percentage:", percentage)
+print("Data type of average:", type(average))</pre>
+    <p><strong>Expected outcome:</strong> The notebook displays the total, average and percentage of five marks and identifies the data type of the average.</p>
+    <p><strong>Practice task:</strong> Modify the program to calculate the average of six subjects and display whether the student has scored at least 40 marks in every subject.</p>
+  </div>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.2</span>
+    <h3>Python Data Structures</h3>
+    <p><strong>Objective:</strong> Understand Python collections and use them to store and process data.</p>
+    <p><strong>Concepts:</strong> Lists, tuples, dictionaries, sets, loops, conditional statements and functions.</p>
+    <p><strong>Procedure:</strong> Create a list of marks, access individual values, iterate through the list, calculate summary statistics and store student details in a dictionary.</p>
+    <p><strong>Program:</strong></p>
+    <pre>marks = [78, 85, 90, 72, 80]
+
+print("Marks:", marks)
+print("First mark:", marks[0])
+print("Maximum:", max(marks))
+print("Minimum:", min(marks))
+print("Average:", sum(marks) / len(marks))
+
+for mark in marks:
+    if mark >= 40:
+        print(mark, "Pass")
+    else:
+        print(mark, "Needs improvement")
+
+student = {
+    "name": "Student A",
+    "roll_no": 101,
+    "average": sum(marks) / len(marks)
+}
+print(student)</pre>
+    <p><strong>Expected outcome:</strong> Students can store, access and process multiple values using Python data structures.</p>
+    <p><strong>Practice task:</strong> Store the names and marks of five students and display the student with the highest marks.</p>
+  </div>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.3</span>
+    <h3>Introduction to NumPy Arrays</h3>
+    <p><strong>Objective:</strong> Create NumPy arrays and understand their indexing, slicing, dimensions and shapes.</p>
+    <p><strong>Concepts:</strong> NumPy, one-dimensional arrays, two-dimensional arrays, indexing, slicing, <code>ndim</code> and <code>shape</code>.</p>
+    <p><strong>Program:</strong></p>
+    <pre>import numpy as np
+
+# One-dimensional array
+a = np.array([10, 20, 30, 40, 50])
+print("Array:", a)
+print("First element:", a[0])
+print("Elements from index 1 to 3:", a[1:4])
+print("Dimensions:", a.ndim)
+print("Shape:", a.shape)
+
+# Two-dimensional array
+b = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print("Matrix:\\n", b)
+print("Dimensions:", b.ndim)
+print("Shape:", b.shape)
+print("Element at row 2, column 3:", b[1, 2])</pre>
+    <p><strong>Expected outcome:</strong> Students observe that a vector has one dimension and a matrix has two dimensions. They identify array shape and access selected elements.</p>
+    <p><strong>Practice task:</strong> Create a 3 × 4 array and print its second row, third column and shape.</p>
+  </div>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.4</span>
+    <h3>Mathematical Operations on NumPy Arrays</h3>
+    <p><strong>Objective:</strong> Perform element-wise arithmetic and statistical operations on arrays.</p>
+    <p><strong>Concepts:</strong> Addition, subtraction, multiplication, division, sum, mean, median, standard deviation, minimum and maximum.</p>
+    <p><strong>Program:</strong></p>
+    <pre>import numpy as np
+
+subject1 = np.array([70, 80, 65, 90])
+subject2 = np.array([75, 85, 70, 95])
+
+print("Addition:", subject1 + subject2)
+print("Subtraction:", subject1 - subject2)
+print("Element-wise multiplication:", subject1 * subject2)
+print("Division:", subject1 / subject2)
+
+print("Mean:", np.mean(subject1))
+print("Median:", np.median(subject1))
+print("Standard deviation:", np.std(subject1))
+print("Maximum:", np.max(subject1))
+print("Minimum:", np.min(subject1))</pre>
+    <p><strong>Expected outcome:</strong> Students distinguish element-wise operations from matrix multiplication and calculate basic descriptive statistics.</p>
+    <p><strong>Practice task:</strong> Create two arrays representing marks in two subjects. Calculate the combined marks and average for each student.</p>
+  </div>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.5</span>
+    <h3>Vector Operations</h3>
+    <p><strong>Objective:</strong> Understand vectors and perform common vector computations.</p>
+    <p><strong>Concepts:</strong> Vector representation, vector addition, subtraction, scalar multiplication, dot product and magnitude.</p>
+    <p><strong>Program:</strong></p>
+    <pre>import numpy as np
+
+x = np.array([2, 3, 4])
+w = np.array([1, 2, 3])
+
+print("Vector x:", x)
+print("Vector w:", w)
+print("Addition:", x + w)
+print("Subtraction:", x - w)
+print("Scalar multiplication:", 2 * x)
+print("Dot product:", np.dot(x, w))
+print("Magnitude of x:", np.linalg.norm(x))</pre>
+    <p><strong>Expected outcome:</strong> Students calculate vector operations and understand that a dot product combines corresponding input and weight values into a scalar.</p>
+    <p><strong>Practice task:</strong> Create two vectors of five elements and calculate their dot product and magnitudes.</p>
+    <div class="callout"><strong>Deep Learning connection:</strong> Input features and model weights can be represented as vectors. A weighted sum is a key computation inside an artificial neuron.</div>
+  </div>
+</section>
+
+<section class="page">
+  <h1>EXPERIMENT 1 – SUB-EXPERIMENTS</h1>
+  <div class="subtitle">Python, NumPy, Matrices and Tensor Fundamentals</div>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.6</span>
+    <h3>Matrix Creation and Operations</h3>
+    <p><strong>Objective:</strong> Create matrices and perform basic matrix operations.</p>
+    <p><strong>Concepts:</strong> Matrix dimensions, addition, subtraction, multiplication, transpose, identity matrix and zero matrix.</p>
+    <p><strong>Program:</strong></p>
+    <pre>import numpy as np
+
+A = np.array([[1, 2, 3],
+              [4, 5, 6],
+              [7, 8, 9]])
+
+B = np.array([[9, 8, 7],
+              [6, 5, 4],
+              [3, 2, 1]])
+
+print("Matrix A:\\n", A)
+print("Matrix B:\\n", B)
+print("Addition:\\n", A + B)
+print("Subtraction:\\n", A - B)
+print("Element-wise multiplication:\\n", A * B)
+print("Matrix multiplication:\\n", A @ B)
+print("Transpose of A:\\n", A.T)
+print("Identity matrix:\\n", np.eye(3))
+print("Zero matrix:\\n", np.zeros((3, 3)))</pre>
+    <p><strong>Expected outcome:</strong> Students perform matrix operations and understand the difference between element-wise multiplication and matrix multiplication.</p>
+    <p><strong>Practice task:</strong> Create two compatible matrices of size 2 × 3 and 3 × 2 and perform matrix multiplication.</p>
+    <div class="callout"><strong>Deep Learning connection:</strong> Dense neural network layers commonly use matrix multiplication to combine batches of input values with trainable weights.</div>
+  </div>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.7</span>
+    <h3>Introduction to Tensors</h3>
+    <p><strong>Objective:</strong> Understand scalars, vectors, matrices and higher-dimensional arrays as tensor representations.</p>
+    <p><strong>Concepts:</strong> Scalar (0D), vector (1D), matrix (2D), 3D arrays, 4D arrays, tensor shape and indexing.</p>
+    <p><strong>Program:</strong></p>
+    <pre>import numpy as np
+
+scalar = np.array(7)
+vector = np.array([1, 2, 3])
+matrix = np.array([[1, 2], [3, 4]])
+tensor_3d = np.arange(24).reshape(2, 3, 4)
+tensor_4d = np.zeros((2, 3, 4, 5))
+
+for name, value in [
+    ("Scalar", scalar),
+    ("Vector", vector),
+    ("Matrix", matrix),
+    ("3D Tensor", tensor_3d),
+    ("4D Tensor", tensor_4d)
+]:
+    print(name)
+    print("Dimensions:", value.ndim)
+    print("Shape:", value.shape)
+    print()
+
+print("Selected 3D tensor element:", tensor_3d[1, 2, 3])</pre>
+    <p><strong>Expected outcome:</strong> Students identify tensor rank (number of dimensions) and shape for scalar, vector, matrix and higher-dimensional arrays.</p>
+    <p><strong>Practice task:</strong> Create a tensor with shape (2, 4, 3) and explain what each dimension represents.</p>
+    <div class="callout"><strong>Deep Learning connection:</strong> A colour image is commonly represented by height, width and three colour channels. A batch of images adds another dimension.</div>
+  </div>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.8</span>
+    <h3>Reshaping and Broadcasting</h3>
+    <p><strong>Objective:</strong> Change array shapes and perform operations between compatible arrays using broadcasting.</p>
+    <p><strong>Concepts:</strong> <code>reshape()</code>, <code>flatten()</code>, <code>ravel()</code>, <code>expand_dims()</code>, <code>squeeze()</code>, concatenation, stacking and broadcasting.</p>
+    <p><strong>Program:</strong></p>
+    <pre>import numpy as np
+
+a = np.arange(12)
+matrix = a.reshape(3, 4)
+
+print("Original:", a)
+print("Reshaped:\\n", matrix)
+print("Flattened:", matrix.flatten())
+
+row = np.array([[10, 20, 30, 40]])
+print("Broadcast addition:\\n", matrix + row)
+
+expanded = np.expand_dims(a, axis=0)
+print("Expanded shape:", expanded.shape)
+
+combined = np.concatenate((matrix, matrix), axis=0)
+print("Concatenated shape:", combined.shape)
+
+stacked = np.stack((matrix, matrix), axis=0)
+print("Stacked shape:", stacked.shape)</pre>
+    <p><strong>Expected outcome:</strong> Students reshape arrays, add dimensions and observe how broadcasting applies compatible operations without manually repeating data.</p>
+    <p><strong>Practice task:</strong> Reshape 24 values into a 4 × 6 matrix and add a one-dimensional array of six values to every row.</p>
+  </div>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.9</span>
+    <h3>Random Number Generation and Data Normalization</h3>
+    <p><strong>Objective:</strong> Generate sample numerical data and apply common normalization techniques.</p>
+    <p><strong>Concepts:</strong> Random seeds, random integers, random arrays, Min-Max normalization and Z-score standardization.</p>
+    <p><strong>Program:</strong></p>
+    <pre>import numpy as np
+
+np.random.seed(42)
+data = np.random.randint(10, 100, size=10)
+
+print("Original data:", data)
+
+# Min-Max normalization
+min_value = np.min(data)
+max_value = np.max(data)
+normalized = (data - min_value) / (max_value - min_value)
+
+# Z-score standardization
+mean_value = np.mean(data)
+std_value = np.std(data)
+standardized = (data - mean_value) / std_value
+
+print("Min-Max normalized:", normalized)
+print("Z-score standardized:", standardized)
+print("Normalized minimum:", np.min(normalized))
+print("Normalized maximum:", np.max(normalized))</pre>
+    <p><strong>Expected outcome:</strong> Students generate reproducible random data, scale values between 0 and 1 and calculate standardized values.</p>
+    <p><strong>Practice task:</strong> Generate 20 random values and apply both normalization methods. Compare their ranges and means.</p>
+    <div class="callout"><strong>Deep Learning connection:</strong> Input scaling often helps neural networks train more reliably. The appropriate scaling method depends on the dataset and model.</div>
+  </div>
+
+  <div class="sub">
+    <span class="tag">Sub-experiment 1.10</span>
+    <h3>Numerical Implementation of a Single Artificial Neuron</h3>
+    <p><strong>Objective:</strong> Combine vectors, weights, bias and an activation function to implement a simple artificial neuron using NumPy.</p>
+    <p><strong>Concepts:</strong> Input features, weights, bias, weighted sum, sigmoid activation and neuron output.</p>
+    <p><strong>Mathematical representation:</strong></p>
+    <p style="text-align:center;font-size:17px;"><strong>z = x · w + b &nbsp;&nbsp; and &nbsp;&nbsp; y = σ(z)</strong></p>
+    <p>Here, <em>x</em> represents input features, <em>w</em> represents weights, <em>b</em> is the bias and σ is the sigmoid activation function.</p>
+    <p><strong>Program:</strong></p>
+    <pre>import numpy as np
+
+# Two input features
+x = np.array([0.5, 0.8])
+
+# Corresponding weights and bias
+w = np.array([0.4, 0.6])
+b = 0.2
+
+# Weighted sum
+z = np.dot(x, w) + b
+
+# Sigmoid activation
+y = 1 / (1 + np.exp(-z))
+
+print("Input:", x)
+print("Weights:", w)
+print("Bias:", b)
+print("Weighted sum:", z)
+print("Neuron output:", y)</pre>
+    <p><strong>Expected outcome:</strong> Students calculate a weighted sum and pass it through a sigmoid activation function to obtain the output of a simple artificial neuron.</p>
+    <p><strong>Practice task:</strong> Change the input values, weights and bias. Observe how the neuron output changes. Try ReLU activation using <code>max(0, z)</code>.</p>
+    <div class="callout"><strong>Deep Learning connection:</strong> This is a simplified building block of a neural network. Larger networks connect many such computational units in layers and learn their weights during training.</div>
+  </div>
+
+  <h2>6. Consolidated Assessment</h2>
+  <h3>A. Short-answer / Viva Questions</h3>
+  <ol>
+    <li>What is Kaggle Notebook? State one advantage of using it.</li>
+    <li>What is the difference between a Python list and a NumPy array?</li>
+    <li>What do <code>ndim</code> and <code>shape</code> represent?</li>
+    <li>Differentiate between element-wise multiplication and matrix multiplication.</li>
+    <li>What is a tensor? Give examples of 0D, 1D and 2D tensors.</li>
+    <li>What is broadcasting in NumPy?</li>
+    <li>Why is data normalization used in machine learning?</li>
+    <li>What is the purpose of a random seed?</li>
+    <li>What are weights and bias in an artificial neuron?</li>
+    <li>What is an activation function?</li>
+  </ol>
+
+  <h3>B. Practical Assignment</h3>
+  <ol>
+    <li>Create a NumPy array containing marks of 10 students in three subjects.</li>
+    <li>Calculate the subject-wise average, maximum and minimum marks.</li>
+    <li>Represent the data as a matrix and display its dimensions and shape.</li>
+    <li>Normalize the marks using Min-Max normalization.</li>
+    <li>Use one student's marks as input features and implement a single artificial neuron with manually selected weights and bias.</li>
+  </ol>
+
+  <h2>7. Suggested Assessment Rubric</h2>
+  <table class="grid">
+    <tr><th>Assessment component</th><th>Marks</th></tr>
+    <tr><td>Understanding of concepts</td><td>2</td></tr>
+    <tr><td>Program implementation</td><td>3</td></tr>
+    <tr><td>Execution and interpretation of output</td><td>2</td></tr>
+    <tr><td>Practical assignment</td><td>2</td></tr>
+    <tr><td>Viva voce</td><td>1</td></tr>
+    <tr><th>Total</th><th>10</th></tr>
+  </table>
+
+  <h2>8. Result</h2>
+  <p>Students successfully execute basic Python and NumPy programs on Kaggle, perform vector and matrix computations, understand multidimensional tensor representations, apply normalization and implement the numerical computation of a simple artificial neuron.</p>
+
+  <h2>9. References and Learning Resources</h2>
+  <ul>
+    <li>Kaggle Notebooks: https://www.kaggle.com/code</li>
+    <li>NumPy Documentation: https://numpy.org/doc/stable/</li>
+    <li>Python Tutorial: https://docs.python.org/3/tutorial/</li>
+    <li>NumPy Quickstart: https://numpy.org/doc/stable/user/quickstart.html</li>
+  </ul>
+
+  <div class="callout"><strong>Preparation for the next experiment:</strong> Students should be comfortable with vectors, weights, bias and activation functions before proceeding to Experiment 2: Artificial Neuron and Perceptron.</div>
+
+  <div class="footer">Deep Learning Laboratory | Experiment 1 | Kaggle-based Practical Manual</div>
+</section>
+</body>
+</html>
