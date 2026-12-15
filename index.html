@@ -49,7 +49,7 @@ main{max-width:1100px;margin:32px auto;padding:0 20px}.intro{background:#fff;bor
 <main>
   <section class="intro">
     <h2>Master Deep Learning: Concepts, Code &amp; Practice</h2>
-    <p>Welcome to the Deep Learning learning hub. Explore course modules, practical exercises, Python resources, Jupyter notebooks, lecture notes and supporting materials. Resources are loaded directly from the <strong>drnitinmishra10/dl</strong> GitHub repository, so newly added files can appear here automatically without manually editing this index.</p>
+    <p>Welcome to the Deep Learning learning hub. Explore all tracked repository files, including HTML modules, PDFs, Jupyter notebooks, Python and other source code, images, videos, presentations, documents, spreadsheets, datasets, archives and supporting materials. Resources are loaded directly from the <strong>drnitinmishra10/dl</strong> GitHub repository, so newly added files of any type can appear here automatically without manually editing this index.</p>
   </section>
   <div class="stats" aria-label="Repository resource summary">
     <div class="stat"><strong id="html-count">—</strong><span>HTML learning modules</span></div>
@@ -64,6 +64,7 @@ main{max-width:1100px;margin:32px auto;padding:0 20px}.intro{background:#fff;bor
   <div id="loading" class="state"><i class="fa-solid fa-spinner fa-spin"></i><div>Connecting to GitHub and loading course resources…</div></div>
   <div id="resource-sections"></div>
   <div id="error" class="state error" hidden></div>
+  <p class="resource-meta" style="text-align:center;margin-top:14px">Files open using the repository website path. PDFs and browser-supported media open in the browser; other file types may download. Jupyter notebooks may be viewed on GitHub.</p>
 </main>
 <footer class="footer">
   <p>© <span id="year"></span> Dr. Nitin Mishra | Parul University. All Rights Reserved.</p>
@@ -82,42 +83,55 @@ main{max-width:1100px;margin:32px auto;padding:0 20px}.intro{background:#fff;bor
   document.getElementById('year').textContent = new Date().getFullYear();
 
   const groups = [
-    {key:'html', title:'Learning Modules & Practical Experiments', icon:'fa-file-code', types:['html']},
-    {key:'pdf', title:'Lecture Notes & Slides', icon:'fa-file-pdf', types:['pdf']},
-    {key:'notebooks', title:'Jupyter Notebooks', icon:'fa-book-open', types:['ipynb']},
-    {key:'code', title:'Python & Source Code', icon:'fa-code', types:['py','ipynb.py','js','css']},
-    {key:'other', title:'Additional Learning Resources', icon:'fa-folder-open', types:['ppt','pptx','doc','docx','xlsx','xls','csv','zip','txt','md']}
+    {key:'html', title:'HTML Pages & Learning Modules', icon:'fa-file-code'},
+    {key:'pdf', title:'PDF Notes, Papers & Slides', icon:'fa-file-pdf'},
+    {key:'notebooks', title:'Jupyter Notebooks', icon:'fa-book-open'},
+    {key:'images', title:'Images & Diagrams', icon:'fa-images'},
+    {key:'media', title:'Audio & Video', icon:'fa-photo-film'},
+    {key:'documents', title:'Office Documents & Spreadsheets', icon:'fa-file-word'},
+    {key:'code', title:'Programming & Web Source Code', icon:'fa-code'},
+    {key:'archives', title:'Archives & Data Files', icon:'fa-file-zipper'},
+    {key:'other', title:'Other Repository Files', icon:'fa-folder-open'}
   ];
   let allResources = [];
 
-  function extension(path){ return path.includes('.') ? path.split('.').pop().toLowerCase() : ''; }
+  function extension(path){
+    const name = path.split('/').pop();
+    return name.includes('.') ? name.split('.').pop().toLowerCase() : '';
+  }
   function cleanName(path){
     const base = path.split('/').pop().replace(/\.[^.]+$/,'');
-    return base.replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+    return base.replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()) || path;
   }
   function iconClass(ext){
     if(ext==='pdf') return 'pdf';
-    if(['py','js','css'].includes(ext)) return 'code';
+    if(['py','js','css','html','htm','json','xml'].includes(ext)) return 'code';
     if(ext==='ipynb') return 'book';
+    if(['png','jpg','jpeg','gif','webp','svg','bmp','ico'].includes(ext)) return 'book';
     return '';
   }
   function fileIcon(ext){
     if(ext==='pdf') return 'fa-file-pdf';
     if(ext==='ipynb') return 'fa-book-open';
-    if(['py','js','css'].includes(ext)) return 'fa-file-code';
+    if(['png','jpg','jpeg','gif','webp','svg','bmp','ico'].includes(ext)) return 'fa-file-image';
+    if(['mp4','webm','mov','avi','mp3','wav','ogg','m4a'].includes(ext)) return 'fa-file-video';
     if(['ppt','pptx'].includes(ext)) return 'fa-file-powerpoint';
-    if(['doc','docx'].includes(ext)) return 'fa-file-word';
-    if(['xls','xlsx','csv'].includes(ext)) return 'fa-file-excel';
-    if(ext==='zip') return 'fa-file-zipper';
+    if(['doc','docx','odt','rtf'].includes(ext)) return 'fa-file-word';
+    if(['xls','xlsx','ods','csv'].includes(ext)) return 'fa-file-excel';
+    if(['zip','rar','7z','tar','gz'].includes(ext)) return 'fa-file-zipper';
+    if(['py','js','ts','jsx','tsx','css','scss','html','htm','php','java','c','cpp','h','hpp','ipynb','json','xml','yml','yaml','sh','sql'].includes(ext)) return 'fa-file-code';
     return 'fa-file-lines';
   }
   function sectionFor(ext){
-    if(ext==='html') return 'html';
+    if(['html','htm'].includes(ext)) return 'html';
     if(ext==='pdf') return 'pdf';
     if(ext==='ipynb') return 'notebooks';
-    if(['py','js','css'].includes(ext)) return 'code';
-    if(['ppt','pptx','doc','docx','xlsx','xls','csv','zip','txt','md'].includes(ext)) return 'other';
-    return null;
+    if(['png','jpg','jpeg','gif','webp','svg','bmp','ico','tif','tiff'].includes(ext)) return 'images';
+    if(['mp4','webm','mov','avi','mkv','mp3','wav','ogg','m4a','aac'].includes(ext)) return 'media';
+    if(['ppt','pptx','doc','docx','odt','rtf','xlsx','xls','ods'].includes(ext)) return 'documents';
+    if(['py','js','ts','jsx','tsx','css','scss','php','java','c','cpp','h','hpp','json','xml','yml','yaml','sh','sql','r','ipynb.py'].includes(ext)) return 'code';
+    if(['zip','rar','7z','tar','gz','csv','tsv','parquet','pkl','npy','npz'].includes(ext)) return 'archives';
+    return 'other';
   }
   function makeRelativeUrl(path){
     return path.split('/').map(encodeURIComponent).join('/');
@@ -135,16 +149,6 @@ main{max-width:1100px;margin:32px auto;padding:0 20px}.intro{background:#fff;bor
       return (parser.parseFromString(match[1],'text/html').documentElement.textContent || '').trim() || cleanName(file.path);
     }catch(_){ return cleanName(file.path); }
   }
-  async function fetchDate(path){
-    try{
-      const url = `${API}/commits?path=${encodeURIComponent(path)}&per_page=1`;
-      const response = await fetch(url);
-      if(!response.ok) return '';
-      const data = await response.json();
-      const stamp = data?.[0]?.commit?.committer?.date;
-      return stamp ? new Date(stamp).toLocaleDateString('en-GB') : '';
-    }catch(_){ return ''; }
-  }
   function createCard(item){
     const ext = extension(item.path);
     const a = document.createElement('a');
@@ -152,19 +156,36 @@ main{max-width:1100px;margin:32px auto;padding:0 20px}.intro{background:#fff;bor
     a.href = makeRelativeUrl(item.path);
     a.target = '_blank';
     a.rel = 'noopener';
+    a.title = `Open ${item.path}`;
     const icon = document.createElement('span');
     icon.className = `file-icon ${iconClass(ext)}`;
-    const i = document.createElement('i'); i.className = `fa-regular ${fileIcon(ext)}`; icon.appendChild(i);
-    const copy = document.createElement('span'); copy.className='resource-copy';
-    const title = document.createElement('span'); title.className='resource-title'; title.textContent=item.title || cleanName(item.path);
-    const meta = document.createElement('span'); meta.className='resource-meta';
-    const parts = [ext.toUpperCase(), item.path.includes('/') ? item.path.substring(0,item.path.lastIndexOf('/')) : 'Repository root'];
-    if(item.date) parts.push(`Updated ${item.date}`);
+    const i = document.createElement('i');
+    i.className = `fa-regular ${fileIcon(ext)}`;
+    icon.appendChild(i);
+    const copy = document.createElement('span');
+    copy.className='resource-copy';
+    const title = document.createElement('span');
+    title.className='resource-title';
+    title.textContent=item.title || cleanName(item.path);
+    const meta = document.createElement('span');
+    meta.className='resource-meta';
+    const parts = [ext ? ext.toUpperCase() : 'FILE', item.path];
+    if(item.size != null) parts.push(formatSize(item.size));
     meta.textContent = parts.join(' · ');
     copy.append(title,meta);
-    const arrow = document.createElement('span'); arrow.className='resource-arrow'; arrow.innerHTML='<i class="fa-solid fa-arrow-up-right-from-square"></i>';
+    const arrow = document.createElement('span');
+    arrow.className='resource-arrow';
+    arrow.innerHTML='<i class="fa-solid fa-arrow-up-right-from-square"></i>';
     a.append(icon,copy,arrow);
     return a;
+  }
+  function formatSize(bytes){
+    if(!Number.isFinite(bytes)) return '';
+    if(bytes < 1024) return `${bytes} B`;
+    const units=['KB','MB','GB'];
+    let value=bytes/1024, unit=0;
+    while(value>=1024 && unit<units.length-1){value/=1024;unit++;}
+    return `${value.toFixed(1)} ${units[unit]}`;
   }
   function render(){
     const query = searchEl.value.trim().toLowerCase();
@@ -202,24 +223,38 @@ main{max-width:1100px;margin:32px auto;padding:0 20px}.intro{background:#fff;bor
       if(!treeResponse.ok) throw new Error('Could not read the repository file list from GitHub.');
       const treeData = await treeResponse.json();
       if(treeData.truncated) console.warn('GitHub returned a truncated repository tree.');
-      const files = (treeData.tree || []).filter(x=>x.type==='blob' && sectionFor(extension(x.path)) && x.path.toLowerCase()!=='index.html');
-      allResources = await Promise.all(files.map(async file=>({path:file.path,title:await fetchTitle(file,branch),date:''})));
-      const counts = {
-        html:allResources.filter(x=>sectionFor(extension(x.path))==='html').length,
-        pdf:allResources.filter(x=>sectionFor(extension(x.path))==='pdf').length,
-        notebooks:allResources.filter(x=>sectionFor(extension(x.path))==='notebooks').length,
-        other:allResources.filter(x=>['code','other'].includes(sectionFor(extension(x.path)))).length
-      };
+      // Include every tracked file in the repository. Only this index page is omitted
+      // from the resource list to avoid linking the page to itself.
+      const files = (treeData.tree || []).filter(x =>
+        x.type === 'blob' &&
+        x.path.toLowerCase() !== 'index.html' &&
+        x.path.toLowerCase() !== 'index.htm'
+      );
+      allResources = files.map(file => ({
+        path:file.path,
+        title:cleanName(file.path),
+        size:file.size || 0
+      }));
+
+      // Use HTML document titles where available, without making title lookup a
+      // requirement for showing a file. A small concurrency limit avoids bursts.
+      const htmlFiles = allResources.filter(x => ['html','htm'].includes(extension(x.path)));
+      for(let i=0; i<htmlFiles.length; i+=8){
+        await Promise.all(htmlFiles.slice(i,i+8).map(async item => {
+          item.title = await fetchTitle({path:item.path}, branch);
+        }));
+      }
+
+      const counts = Object.fromEntries(groups.map(group => [
+        group.key, allResources.filter(x => sectionFor(extension(x.path)) === group.key).length
+      ]));
       document.getElementById('html-count').textContent=counts.html;
       document.getElementById('pdf-count').textContent=counts.pdf;
       document.getElementById('notebook-count').textContent=counts.notebooks;
-      document.getElementById('other-count').textContent=counts.other;
+      document.getElementById('other-count').textContent=allResources.length-counts.html-counts.pdf-counts.notebooks;
       loadingEl.hidden=true;
       render();
-      // Fetch dates for a small first batch to avoid exhausting GitHub's unauthenticated API quota.
-      const dateBatch=allResources.slice(0,12);
-      await Promise.all(dateBatch.map(async item=>{item.date=await fetchDate(item.path);}));
-      render();
+
     }catch(error){
       loadingEl.hidden=true;
       errorEl.hidden=false;
