@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 3 - ANN for MNIST Using Kaggle</title>
+<style>
+:root{--ink:#182230;--muted:#526174;--line:#d8dee8;--accent:#173f73;--pale:#eef4fb}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:var(--ink);font:15px/1.58 Arial,Helvetica,sans-serif}
+.page{max-width:950px;margin:28px auto;padding:42px 52px;background:#fff;box-shadow:0 3px 18px #14243a18}
+.univ{text-align:center;border-bottom:3px solid var(--accent);padding-bottom:15px;margin-bottom:22px}
+.univ h1{margin:0;color:var(--accent);font-size:25px;letter-spacing:.4px}
+.univ p{margin:4px 0 0;color:var(--muted)}
+h2{color:var(--accent);font-size:21px;margin:25px 0 8px}
+h3{color:#213e62;font-size:17px;margin:18px 0 6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;padding:13px 16px;background:var(--pale);border:1px solid #d7e3f1;border-radius:7px}
+.intro{margin:18px 0}
+.sub{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0;break-inside:avoid}
+.subhead{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.number{background:var(--accent);color:white;border-radius:5px;padding:4px 9px;font-weight:bold;white-space:nowrap}
+.subhead h2{margin:0;font-size:19px}
+ul,ol{padding-left:23px}li{margin:4px 0}
+pre{background:#f2f5f9;border:1px solid #e0e6ee;border-radius:6px;padding:12px 14px;overflow-wrap:anywhere;white-space:pre-wrap;font:13px/1.5 Consolas,monospace}
+code{font-family:Consolas,monospace;background:#f1f4f8;padding:1px 4px;border-radius:3px}
+.note{background:#fff8e8;border-left:4px solid #d69b26;padding:10px 13px;margin:12px 0}
+.result{background:#edf7ef;border-left:4px solid #39834b;padding:10px 13px;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--pale)}
+.sign{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+.printbar{max-width:950px;margin:18px auto 0;display:flex;justify-content:flex-end}
+button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:11px 20px;font-size:15px;cursor:pointer}
+@media(max-width:650px){.page{margin:0;padding:24px 18px}.meta{grid-template-columns:1fr}.sub{padding:14px}}
+@media print{body{background:#fff;font-size:12pt}.printbar{display:none}.page{max-width:none;margin:0;padding:12mm 14mm;box-shadow:none}.sub{break-inside:avoid}h2,h3{break-after:avoid}pre{white-space:pre-wrap}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<div class="printbar"><button onclick="window.print()">Print / Save as PDF</button></div>
+<main class="page">
+<header class="univ"><h1>PARUL UNIVERSITY</h1><p>Deep Learning Laboratory | Practical Experiment Manual</p></header>
+<div class="meta">
+<div><strong>Subject:</strong> Deep Learning Laboratory</div><div><strong>Subject Code:</strong> 303105346</div>
+<div><strong>Programme:</strong> B.Tech</div><div><strong>Semester:</strong> VI</div>
+<div><strong>Experiment:</strong> 3 (Kaggle Notebook Version)</div><div><strong>Faculty:</strong> Professor Dr. Nitin Mishra</div>
+<div><strong>Contact:</strong> 8787047451</div><div><strong>Platform:</strong> Kaggle Notebooks</div>
+</div>
+
+<h2>Experiment 3: Building a Simple Artificial Neural Network (ANN) for MNIST Digit Classification Using Kaggle</h2>
+<p class="intro"><strong>Aim:</strong> To develop and evaluate a simple Artificial Neural Network using Python and Keras in Kaggle Notebooks to classify handwritten digit images from the MNIST dataset. This version is organized into five sub-experiments and uses Kaggle's cloud notebook environment.</p>
+
+<h3>Overall Learning Objectives</h3>
+<ul>
+<li>Create and configure a Kaggle Notebook.</li>
+<li>Load and understand the MNIST handwritten digit dataset.</li>
+<li>Preprocess image data for neural-network training.</li>
+<li>Design, compile, and train a feed-forward ANN using Keras.</li>
+<li>Evaluate the trained model and inspect digit predictions.</li>
+</ul>
+
+<h2>Before Starting: Create a Kaggle Notebook</h2>
+<ol>
+<li>Visit <code>https://www.kaggle.com/</code> and sign in or create an account.</li>
+<li>Open the Code section and select <strong>New Notebook</strong>.</li>
+<li>In the notebook settings, select the language/environment with Python.</li>
+<li>Under Accelerator, select <strong>GPU</strong> if available. A CPU runtime can also complete this experiment, though training may take longer.</li>
+<li>For the Keras MNIST download used in this manual, turn <strong>Internet</strong> on in notebook settings for the first download. If Internet is unavailable, attach an MNIST dataset through the notebook's Add Input option and use its actual directory under <code>/kaggle/input/</code>.</li>
+<li>Use <strong>Run All</strong> or execute the notebook cells in order.</li>
+</ol>
+<div class="note"><strong>Kaggle note:</strong> Accelerator and Internet availability depend on Kaggle account eligibility, quotas, and current platform settings. Do not publish account credentials or API tokens in a notebook.</div>
+
+<section class="sub">
+<div class="subhead"><span class="number">3.1</span><h2>Loading and Understanding the MNIST Dataset in Kaggle</h2></div>
+<p><strong>Aim:</strong> To load the MNIST dataset in a Kaggle Notebook and inspect its images, labels, and training/testing divisions.</p>
+<h3>Concept</h3>
+<p>MNIST contains grayscale images of handwritten digits from 0 to 9. Each image has 28 × 28 pixels. The standard Keras split contains 60,000 training images and 10,000 test images.</p>
+<h3>Procedure</h3>
+<ol>
+<li>Open the Kaggle Notebook created above.</li>
+<li>Import TensorFlow and Matplotlib.</li>
+<li>Load MNIST using the Keras dataset utility.</li>
+<li>Print the shapes of the training and testing arrays.</li>
+<li>Display one image and its label.</li>
+</ol>
+<h3>Python Code Cell</h3>
+<pre>import tensorflow as tf
+import matplotlib.pyplot as plt
+
+# Load MNIST dataset
+(x_train, y_train), (x_test, y_test) = (
+    tf.keras.datasets.mnist.load_data()
+)
+
+print("Training images:", x_train.shape)
+print("Training labels:", y_train.shape)
+print("Testing images:", x_test.shape)
+print("Testing labels:", y_test.shape)
+
+plt.figure(figsize=(4, 4))
+plt.imshow(x_train[0], cmap="gray")
+plt.title(f"Actual digit: {y_train[0]}")
+plt.axis("off")
+plt.show()</pre>
+<h3>Expected Observation</h3>
+<p>The training image array should have shape (60000, 28, 28), and the test image array should have shape (10000, 28, 28). A sample handwritten digit is displayed with its label.</p>
+<div class="result"><strong>Result:</strong> MNIST is loaded in Kaggle and its image dimensions, labels, and dataset split are inspected.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">3.2</span><h2>Preprocessing MNIST Images</h2></div>
+<p><strong>Aim:</strong> To normalize and reshape MNIST images so that they can be processed by a fully connected ANN.</p>
+<h3>Concept</h3>
+<p>Image pixels are originally represented by values from 0 to 255. Dividing by 255 scales them to 0–1. A 28 × 28 image is flattened into a vector containing 784 features.</p>
+<h3>Procedure</h3>
+<ol>
+<li>Convert image data to floating-point values.</li>
+<li>Normalize pixel values by dividing by 255.</li>
+<li>Reshape each image into 784 features.</li>
+<li>Print the resulting shapes and value range.</li>
+</ol>
+<h3>Python Code Cell</h3>
+<pre># Convert image arrays to float and normalize
+x_train = x_train.astype("float32") / 255.0
+x_test = x_test.astype("float32") / 255.0
+
+# Flatten each 28 x 28 image to 784 features
+x_train = x_train.reshape(-1, 784)
+x_test = x_test.reshape(-1, 784)
+
+print("Training data shape:", x_train.shape)
+print("Testing data shape:", x_test.shape)
+print("Minimum pixel value:", x_train.min())
+print("Maximum pixel value:", x_train.max())</pre>
+<h3>Expected Observation</h3>
+<p>The training data should have shape (60000, 784) and test data should have shape (10000, 784). Pixel values should be between 0 and 1.</p>
+<div class="note"><strong>Important:</strong> Run this cell only once after loading the original data. If you rerun it after the arrays have already been flattened, reload MNIST first or restart and run all cells from the beginning.</div>
+<div class="result"><strong>Result:</strong> MNIST images are normalized and reshaped into 784-feature vectors for ANN input.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">3.3</span><h2>Designing the ANN Architecture</h2></div>
+<p><strong>Aim:</strong> To create a feed-forward ANN model with an input layer, hidden layer, and output layer for ten-class digit classification.</p>
+<h3>Concept</h3>
+<ul>
+<li><strong>Input:</strong> 784 features representing image pixels.</li>
+<li><strong>Hidden layer:</strong> 128 neurons with ReLU activation.</li>
+<li><strong>Output layer:</strong> 10 neurons with Softmax activation, representing digits 0–9.</li>
+</ul>
+<h3>Procedure</h3>
+<ol>
+<li>Import the Keras Sequential model and Dense layer.</li>
+<li>Create an input layer accepting 784 values.</li>
+<li>Add a hidden Dense layer with 128 neurons and ReLU activation.</li>
+<li>Add an output Dense layer with 10 neurons and Softmax activation.</li>
+<li>Display the architecture using <code>model.summary()</code>.</li>
+</ol>
+<h3>Python Code Cell</h3>
+<pre>from tensorflow import keras
+from tensorflow.keras import layers
+
+model = keras.Sequential([
+    keras.Input(shape=(784,)),
+    layers.Dense(128, activation="relu"),
+    layers.Dense(10, activation="softmax")
+])
+
+model.summary()</pre>
+<h3>Architecture</h3>
+<pre>784 Input Features
+       |
+       v
+Dense: 128 neurons
+Activation: ReLU
+       |
+       v
+Dense: 10 neurons
+Activation: Softmax
+       |
+       v
+Predicted digit (0 to 9)</pre>
+<h3>Expected Observation</h3>
+<p>The model summary displays the Dense layers and their parameter counts. The output layer has ten units, one for each digit class.</p>
+<div class="result"><strong>Result:</strong> A feed-forward ANN architecture for MNIST classification is created in the Kaggle Notebook.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">3.4</span><h2>Compiling and Training the ANN Model on Kaggle</h2></div>
+<p><strong>Aim:</strong> To compile the ANN and train it using the MNIST training dataset in the Kaggle runtime.</p>
+<h3>Concept</h3>
+<ul>
+<li><strong>Adam:</strong> Optimizer that updates model weights during training.</li>
+<li><strong>Sparse categorical cross-entropy:</strong> Loss function suitable for integer class labels.</li>
+<li><strong>Accuracy:</strong> Metric that reports the fraction of correct predictions.</li>
+<li><strong>Epoch:</strong> One complete pass through the training dataset.</li>
+</ul>
+<h3>Procedure</h3>
+<ol>
+<li>Compile the model with Adam, sparse categorical cross-entropy, and accuracy.</li>
+<li>Train the model for five epochs with a batch size of 32.</li>
+<li>Use 10% of the training data for validation.</li>
+<li>Observe training and validation loss and accuracy.</li>
+</ol>
+<h3>Python Code Cell</h3>
+<pre>model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+history = model.fit(
+    x_train,
+    y_train,
+    epochs=5,
+    batch_size=32,
+    validation_split=0.1
+)</pre>
+<h3>Plot Training and Validation Accuracy</h3>
+<pre>plt.figure(figsize=(8, 4))
+plt.plot(history.history["accuracy"], label="Training Accuracy")
+plt.plot(history.history["val_accuracy"], label="Validation Accuracy")
+plt.xlabel("Epoch")
+plt.ylabel("Accuracy")
+plt.title("ANN Training and Validation Accuracy")
+plt.legend()
+plt.grid(True)
+plt.show()</pre>
+<h3>Expected Observation</h3>
+<p>Kaggle displays epoch-wise loss and accuracy values. The graph shows training and validation accuracy across epochs. Exact values can vary between runs.</p>
+<div class="note"><strong>Note:</strong> This cell uses variables and the model created in the previous sub-experiments. Execute the notebook cells in sequence. GPU acceleration is optional for this small model.</div>
+<div class="result"><strong>Result:</strong> The ANN is compiled and trained in Kaggle, and training progress is visualized.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">3.5</span><h2>Evaluating the ANN and Predicting Handwritten Digits</h2></div>
+<p><strong>Aim:</strong> To evaluate the trained ANN on test data and display actual and predicted digit labels.</p>
+<h3>Procedure</h3>
+<ol>
+<li>Evaluate the trained model using the test images and labels.</li>
+<li>Display test loss and test accuracy.</li>
+<li>Predict the first ten test images.</li>
+<li>Use <code>argmax</code> to obtain the predicted class from the ten output probabilities.</li>
+<li>Display each image with its actual and predicted labels.</li>
+</ol>
+<h3>Python Code Cell</h3>
+<pre>test_loss, test_accuracy = model.evaluate(
+    x_test, y_test, verbose=0
+)
+
+print("Test Loss:", test_loss)
+print("Test Accuracy:", test_accuracy)
+
+probabilities = model.predict(x_test[:10], verbose=0)
+predicted_labels = probabilities.argmax(axis=1)
+
+plt.figure(figsize=(12, 5))
+for i in range(10):
+    plt.subplot(2, 5, i + 1)
+    plt.imshow(x_test[i].reshape(28, 28), cmap="gray")
+    plt.title(
+        f"Actual: {y_test[i]}\\nPredicted: {predicted_labels[i]}"
+    )
+    plt.axis("off")
+
+plt.tight_layout()
+plt.show()</pre>
+<h3>Expected Observation</h3>
+<p>The notebook displays test loss and accuracy, followed by ten images with their actual and predicted labels. Incorrect predictions may occur and should be recorded as part of the observation.</p>
+<div class="result"><strong>Result:</strong> The ANN is evaluated on unseen MNIST test data and used to predict handwritten digits.</div>
+</section>
+
+<h2>Consolidated Verification Checklist</h2>
+<table>
+<thead><tr><th>Sub-experiment</th><th>Verification evidence</th><th>Completed</th></tr></thead>
+<tbody>
+<tr><td>3.1 Dataset loading</td><td>MNIST shapes, labels, and sample image displayed</td><td>☐</td></tr>
+<tr><td>3.2 Preprocessing</td><td>Images normalized and reshaped to 784 features</td><td>☐</td></tr>
+<tr><td>3.3 ANN architecture</td><td>Model summary displays the network layers</td><td>☐</td></tr>
+<tr><td>3.4 Model training</td><td>Epoch metrics and accuracy graph displayed</td><td>☐</td></tr>
+<tr><td>3.5 Evaluation</td><td>Test metrics and digit predictions displayed</td><td>☐</td></tr>
+</tbody>
+</table>
+
+<h2>Conclusion</h2>
+<p>In this experiment, a simple ANN was implemented in Kaggle Notebooks for MNIST handwritten digit classification. The dataset was loaded, normalized, and flattened. A neural network with a ReLU hidden layer and Softmax output layer was compiled and trained using Adam and sparse categorical cross-entropy. Finally, the model was evaluated on test data and used to predict handwritten digits.</p>
+
+<h3>Suggested Viva-Voce Questions</h3>
+<ol>
+<li>What is Kaggle, and what is a Kaggle Notebook?</li>
+<li>How do you create a new notebook in Kaggle?</li>
+<li>Where can you configure the accelerator in Kaggle?</li>
+<li>What is the difference between CPU and GPU execution?</li>
+<li>What is the MNIST dataset?</li>
+<li>Why are MNIST images normalized?</li>
+<li>Why are 28 × 28 images flattened into 784 features?</li>
+<li>What is an ANN?</li>
+<li>What is the purpose of the ReLU activation function?</li>
+<li>Why does the output layer contain ten neurons?</li>
+<li>What is the purpose of Softmax activation?</li>
+<li>What is an epoch and a batch size?</li>
+<li>Why is sparse categorical cross-entropy used?</li>
+<li>What is the purpose of validation data?</li>
+<li>Why should a model be evaluated on test data?</li>
+</ol>
+
+<div class="sign">
+<div><strong>Faculty</strong><br>Professor Dr. Nitin Mishra<br>Contact: 8787047451</div>
+<div><strong>Student Record</strong><br>Name: __________________________<br>Roll No.: ________________________<br>Kaggle Notebook URL: ________________________<br>Date: ___________________________</div>
+</div>
+<div class="footer">Deep Learning Laboratory | Subject Code: 303105346 | Experiment 3 | Kaggle Edition</div>
+</main>
+</body>
+</html>

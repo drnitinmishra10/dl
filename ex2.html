@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 2 - Deep Learning Laboratory</title>
+<style>
+:root{--ink:#182230;--muted:#526174;--line:#d8dee8;--accent:#173f73;--pale:#eef4fb}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:var(--ink);font:15px/1.58 Arial,Helvetica,sans-serif}
+.page{max-width:950px;margin:28px auto;padding:42px 52px;background:#fff;box-shadow:0 3px 18px #14243a18}
+.univ{text-align:center;border-bottom:3px solid var(--accent);padding-bottom:15px;margin-bottom:22px}
+.univ h1{margin:0;color:var(--accent);font-size:25px;letter-spacing:.4px}
+.univ p{margin:4px 0 0;color:var(--muted)}
+h2{color:var(--accent);font-size:21px;margin:25px 0 8px}
+h3{color:#213e62;font-size:17px;margin:18px 0 6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;padding:13px 16px;background:var(--pale);border:1px solid #d7e3f1;border-radius:7px}
+.intro{margin:18px 0}
+.sub{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0;break-inside:avoid}
+.subhead{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.number{background:var(--accent);color:white;border-radius:5px;padding:4px 9px;font-weight:bold;white-space:nowrap}
+.subhead h2{margin:0;font-size:19px}
+ul,ol{padding-left:23px}li{margin:4px 0}
+pre{background:#f2f5f9;border:1px solid #e0e6ee;border-radius:6px;padding:12px 14px;overflow-wrap:anywhere;white-space:pre-wrap;font:13px/1.5 Consolas,monospace}
+code{font-family:Consolas,monospace;background:#f1f4f8;padding:1px 4px;border-radius:3px}
+.note{background:#fff8e8;border-left:4px solid #d69b26;padding:10px 13px;margin:12px 0}
+.result{background:#edf7ef;border-left:4px solid #39834b;padding:10px 13px;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--pale)}
+.sign{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+.printbar{max-width:950px;margin:18px auto 0;display:flex;justify-content:flex-end}
+button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:11px 20px;font-size:15px;cursor:pointer}
+@media(max-width:650px){.page{margin:0;padding:24px 18px}.meta{grid-template-columns:1fr}.sub{padding:14px}}
+@media print{body{background:#fff;font-size:12pt}.printbar{display:none}.page{max-width:none;margin:0;padding:12mm 14mm;box-shadow:none}.sub{break-inside:avoid}h2,h3{break-after:avoid}pre{white-space:pre-wrap}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<div class="printbar"><button onclick="window.print()">Print / Save as PDF</button></div>
+<main class="page">
+<header class="univ"><h1>PARUL UNIVERSITY</h1><p>Deep Learning Laboratory | Practical Experiment Manual</p></header>
+<div class="meta">
+<div><strong>Subject:</strong> Deep Learning Laboratory</div><div><strong>Subject Code:</strong> 303105346</div>
+<div><strong>Programme:</strong> B.Tech</div><div><strong>Semester:</strong> VI</div>
+<div><strong>Experiment:</strong> 2 (Divided into five sub-experiments)</div><div><strong>Faculty:</strong> Professor Dr. Nitin Mishra</div>
+<div><strong>Contact:</strong> 8787047451</div><div><strong>Prerequisites:</strong> Basic computer and Python knowledge</div>
+</div>
+
+<h2>Experiment 2: Installation and Understanding of ORANGE Data Analysis Tool; Google Colab GPU Availability and Model Execution</h2>
+<p class="intro"><strong>Aim:</strong> To install and explore the ORANGE data analysis tool, understand its visual workflow for data analysis, use Google Colab, check GPU availability, and execute a basic machine-learning/deep-learning model in a cloud notebook.</p>
+<h3>Overall Learning Objectives</h3>
+<ul>
+<li>Install and launch the ORANGE Data Mining tool.</li>
+<li>Understand the ORANGE canvas, widgets, and workflow connections.</li>
+<li>Load a dataset and perform basic exploration and visualization in ORANGE.</li>
+<li>Open Google Colab and understand notebook cells and runtime settings.</li>
+<li>Check accelerator availability and run a basic model in Google Colab.</li>
+</ul>
+
+<section class="sub">
+<div class="subhead"><span class="number">2.1</span><h2>Installation and Launching of ORANGE Data Analysis Tool</h2></div>
+<p><strong>Aim:</strong> To download, install, and launch the ORANGE Data Mining tool.</p>
+<h3>Procedure</h3>
+<ol>
+<li>Open the official ORANGE website: <code>https://orangedatamining.com/</code>.</li>
+<li>Navigate to the download section and select the installer suitable for the operating system.</li>
+<li>Download and install ORANGE by following the setup instructions.</li>
+<li>Launch ORANGE from the desktop shortcut or application menu.</li>
+<li>Observe the main interface, including the canvas, widget toolbox, and workflow area.</li>
+<li>Start a new workflow and identify the available categories of widgets.</li>
+</ol>
+<h3>Concept</h3>
+<p>ORANGE is a visual programming tool for data analysis and machine learning. It uses widgets that can be connected to form a workflow. Users can perform many data analysis tasks without writing code.</p>
+<h3>Expected Observation</h3>
+<p>The ORANGE application opens successfully and displays a blank canvas and a collection of widgets used to build data-analysis workflows.</p>
+<div class="result"><strong>Result:</strong> ORANGE is installed and launched successfully. Its basic interface and widget-based workflow environment are identified.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">2.2</span><h2>Understanding ORANGE Widgets and Workflow</h2></div>
+<p><strong>Aim:</strong> To understand how widgets are selected, connected, and used to create a visual data-analysis workflow.</p>
+<h3>Procedure</h3>
+<ol>
+<li>Open ORANGE and create a new workflow.</li>
+<li>Locate the <strong>File</strong> widget, generally available under the Data category.</li>
+<li>Drag the File widget onto the canvas and open it.</li>
+<li>Select a sample dataset available with ORANGE, such as Iris, if provided in the installation.</li>
+<li>Add a <strong>Data Table</strong> widget to the canvas.</li>
+<li>Connect the output of File to the input of Data Table.</li>
+<li>Open Data Table and inspect the records, attributes, and class column.</li>
+<li>Explore other widget categories such as Data, Visualize, and Model.</li>
+</ol>
+<h3>Workflow Representation</h3>
+<pre>File  ─────────►  Data Table
+(Dataset)          (View records)</pre>
+<h3>Expected Observation</h3>
+<p>The selected dataset is loaded by the File widget. The Data Table widget displays its rows and columns after the widgets are connected.</p>
+<div class="note"><strong>Note:</strong> The names and availability of sample datasets may vary by ORANGE version. If Iris is not listed, load another sample dataset or a suitable CSV file.</div>
+<div class="result"><strong>Result:</strong> ORANGE widgets are identified and connected to create a basic data-loading and data-viewing workflow.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">2.3</span><h2>Basic Data Exploration and Visualization Using ORANGE</h2></div>
+<p><strong>Aim:</strong> To explore a dataset and generate visual representations using ORANGE widgets.</p>
+<h3>Procedure</h3>
+<ol>
+<li>Load the Iris dataset or another suitable dataset using the File widget.</li>
+<li>Connect File to Data Table and inspect the data.</li>
+<li>Add a <strong>Feature Statistics</strong> widget and connect it to File to examine basic attribute statistics.</li>
+<li>Add a <strong>Scatter Plot</strong> widget and connect it to File.</li>
+<li>Open Scatter Plot and select two numerical attributes for the X-axis and Y-axis.</li>
+<li>If a class or target variable is available, use it to colour the data points.</li>
+<li>Observe clusters, distribution patterns, and possible separation between classes.</li>
+</ol>
+<h3>Example Workflow</h3>
+<pre>                 ┌──────────────► Data Table
+File (Dataset) ──┼──────────────► Feature Statistics
+                 └──────────────► Scatter Plot</pre>
+<h3>Expected Observation</h3>
+<p>Data Table displays records, Feature Statistics presents attribute-level summaries, and Scatter Plot displays the relationship between the selected numerical features.</p>
+<h3>Learning Points</h3>
+<ul><li>Data exploration helps understand the structure and quality of a dataset.</li><li>Visualization can reveal relationships, clusters, and unusual observations.</li><li>ORANGE represents analysis operations as connected widgets.</li></ul>
+<div class="result"><strong>Result:</strong> Basic data exploration and visualization are performed using ORANGE.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">2.4</span><h2>Introduction to Google Colab and Checking GPU Availability</h2></div>
+<p><strong>Aim:</strong> To access Google Colab, create a notebook, configure the runtime, and check whether a GPU accelerator is available.</p>
+<h3>Procedure</h3>
+<ol>
+<li>Open <code>https://colab.research.google.com/</code> in a web browser.</li>
+<li>Sign in with a Google account if required.</li>
+<li>Create a new notebook.</li>
+<li>From the Runtime menu, open <strong>Change runtime type</strong>.</li>
+<li>Under Hardware accelerator, select GPU if the option is available, then save the setting.</li>
+<li>Run the following code in a notebook cell to check the GPU devices visible to TensorFlow.</li>
+</ol>
+<pre>import tensorflow as tf
+
+print("TensorFlow version:", tf.__version__)
+
+gpu_devices = tf.config.list_physical_devices("GPU")
+print("GPU devices:", gpu_devices)
+
+if gpu_devices:
+    print("GPU is available.")
+else:
+    print("No GPU is currently available. CPU will be used.")</pre>
+<h3>Alternative GPU Check Using System Command</h3>
+<pre>!nvidia-smi</pre>
+<p>This command may display GPU model and memory information when an NVIDIA GPU is assigned to the runtime and the required driver tools are available.</p>
+<h3>Expected Observation</h3>
+<p>The notebook displays the TensorFlow version and the devices visible to TensorFlow. If a GPU is assigned and correctly configured, the GPU device is listed. Otherwise, the notebook can continue using the CPU.</p>
+<div class="note"><strong>Important:</strong> Google Colab GPU access is subject to availability, account limits, and runtime allocation. Selecting GPU does not guarantee that a GPU will be assigned. A CPU runtime is sufficient to complete the basic notebook exercises.</div>
+<div class="result"><strong>Result:</strong> A Google Colab notebook is created, runtime settings are explored, and GPU availability is checked.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">2.5</span><h2>Running a Basic Model in Google Colab</h2></div>
+<p><strong>Aim:</strong> To execute a simple machine-learning model in Google Colab and observe its training and evaluation output.</p>
+<h3>Procedure</h3>
+<ol>
+<li>Open the Google Colab notebook created in Sub-experiment 2.4.</li>
+<li>Import TensorFlow and the required Keras modules.</li>
+<li>Load the built-in MNIST handwritten-digit dataset.</li>
+<li>Normalize the image pixel values.</li>
+<li>Create a simple neural network for digit classification.</li>
+<li>Compile and train the model.</li>
+<li>Evaluate the trained model on the test dataset.</li>
+<li>Observe the training output and test accuracy.</li>
+</ol>
+<h3>Python Program</h3>
+<pre>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# Load MNIST dataset
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+
+# Normalize pixel values to the range 0 to 1
+x_train = x_train.astype("float32") / 255.0
+x_test = x_test.astype("float32") / 255.0
+
+# Build a simple neural network
+model = keras.Sequential([
+    layers.Input(shape=(28, 28)),
+    layers.Flatten(),
+    layers.Dense(128, activation="relu"),
+    layers.Dense(10, activation="softmax")
+])
+
+# Configure the model
+model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+# Train the model
+model.fit(
+    x_train, y_train,
+    epochs=3,
+    batch_size=32,
+    validation_split=0.1
+)
+
+# Evaluate the model
+test_loss, test_accuracy = model.evaluate(x_test, y_test)
+print("Test Loss:", test_loss)
+print("Test Accuracy:", test_accuracy)</pre>
+<h3>Expected Observation</h3>
+<p>The model trains for three epochs. Training and validation metrics are displayed. The final evaluation prints the test loss and test accuracy. Exact values may vary between runs and runtime configurations.</p>
+<h3>Learning Points</h3>
+<ul><li>Google Colab provides a cloud-hosted Python notebook environment.</li><li>MNIST contains grayscale handwritten-digit images of size 28 × 28.</li><li>Normalization scales pixel values to help neural-network training.</li><li>A softmax output layer produces class scores for the ten digit classes.</li></ul>
+<div class="result"><strong>Result:</strong> A basic neural-network model is executed in Google Colab, trained on MNIST, and evaluated on test data.</div>
+</section>
+
+<h2>Consolidated Verification Checklist</h2>
+<table>
+<thead><tr><th>Sub-experiment</th><th>Verification evidence</th><th>Completed</th></tr></thead>
+<tbody>
+<tr><td>2.1 ORANGE installation</td><td>ORANGE launches and the canvas is visible</td><td>☐</td></tr>
+<tr><td>2.2 Widgets and workflow</td><td>File and Data Table widgets are connected</td><td>☐</td></tr>
+<tr><td>2.3 Data exploration</td><td>Statistics and scatter plot are generated</td><td>☐</td></tr>
+<tr><td>2.4 Google Colab and GPU</td><td>Notebook created and GPU check executed</td><td>☐</td></tr>
+<tr><td>2.5 Model execution</td><td>MNIST model trained and evaluated</td><td>☐</td></tr>
+</tbody>
+</table>
+
+<h2>Conclusion</h2>
+<p>In this experiment, ORANGE was installed and explored through its visual widget-based workflow. A dataset was loaded, inspected, and visualized. Google Colab was then used to create a cloud notebook, inspect runtime accelerator availability, and execute a basic neural-network model on the MNIST dataset.</p>
+
+<h3>Suggested Viva-Voce Questions</h3>
+<ol>
+<li>What is ORANGE Data Mining?</li>
+<li>What is a widget in ORANGE?</li>
+<li>What is the purpose of the File widget?</li>
+<li>Why is the Data Table widget used?</li>
+<li>What is the purpose of a Scatter Plot?</li>
+<li>What is Google Colab?</li>
+<li>What is the difference between a CPU and a GPU?</li>
+<li>How can GPU availability be checked in TensorFlow?</li>
+<li>What is the MNIST dataset?</li>
+<li>Why are image pixel values normalized?</li>
+<li>What is the purpose of the Flatten layer?</li>
+<li>Why does the output layer use 10 neurons for MNIST classification?</li>
+</ol>
+<div class="sign">
+<div><strong>Faculty</strong><br>Professor Dr. Nitin Mishra<br>Contact: 8787047451</div>
+<div><strong>Student Record</strong><br>Name: __________________________<br>Roll No.: ________________________<br>Date: ___________________________</div>
+</div>
+<div class="footer">Deep Learning Laboratory | Subject Code: 303105346 | Experiment 2</div>
+</main>
+</body>
+</html>
