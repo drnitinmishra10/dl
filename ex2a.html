@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiment 2A - Kaggle Dataset Operations</title>
+<style>
+:root{--ink:#182230;--muted:#526174;--line:#d8dee8;--accent:#173f73;--pale:#eef4fb}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:var(--ink);font:15px/1.58 Arial,sans-serif}
+.page{max-width:950px;margin:28px auto;padding:42px 52px;background:#fff;box-shadow:0 3px 18px #14243a18}
+header{text-align:center;border-bottom:3px solid var(--accent);padding-bottom:15px;margin-bottom:22px}header h1{margin:0;color:var(--accent);font-size:25px}header p{margin:4px 0;color:var(--muted)}
+h2{color:var(--accent);font-size:21px;margin:25px 0 8px}h3{color:#213e62;font-size:17px;margin:18px 0 6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;padding:13px 16px;background:var(--pale);border:1px solid #d7e3f1;border-radius:7px}
+.sub{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0;break-inside:avoid}
+.subhead{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:9px}.number{background:var(--accent);color:white;border-radius:5px;padding:4px 9px;font-weight:bold;white-space:nowrap}.subhead h2{margin:0;font-size:19px}
+ul,ol{padding-left:23px}li{margin:4px 0}pre{background:#f2f5f9;border:1px solid #e0e6ee;border-radius:6px;padding:12px 14px;overflow-wrap:anywhere;white-space:pre-wrap;font:13px/1.5 Consolas,monospace}
+code{font-family:Consolas,monospace;background:#f1f4f8;padding:1px 4px;border-radius:3px}.note{background:#fff8e8;border-left:4px solid #d69b26;padding:10px 13px;margin:12px 0}.result{background:#edf7ef;border-left:4px solid #39834b;padding:10px 13px;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--pale)}
+.sign{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+.printbar{max-width:950px;margin:18px auto 0;display:flex;justify-content:flex-end}button{background:var(--accent);color:white;border:0;border-radius:6px;padding:11px 20px;font-size:15px;cursor:pointer}
+@media(max-width:650px){.page{margin:0;padding:24px 18px}.meta{grid-template-columns:1fr}.sub{padding:14px}}
+@media print{body{background:white;font-size:12pt}.printbar{display:none}.page{max-width:none;margin:0;padding:12mm 14mm;box-shadow:none}.sub{break-inside:avoid}h2,h3{break-after:avoid}@page{size:A4;margin:12mm}}
+</style></head><body>
+<div class="printbar"><button onclick="window.print()">Print / Save as PDF</button></div>
+<main class="page">
+<header><h1>PARUL UNIVERSITY</h1><p>Deep Learning Laboratory | Practical Experiment Manual</p></header>
+<div class="meta">
+<div><strong>Subject:</strong> Deep Learning Laboratory</div><div><strong>Subject Code:</strong> 303105346</div>
+<div><strong>Programme:</strong> B.Tech</div><div><strong>Semester:</strong> VI</div>
+<div><strong>Experiment:</strong> 2A (Five Sub-Experiments)</div><div><strong>Faculty:</strong> Professor Dr. Nitin Mishra</div>
+<div><strong>Contact:</strong> 8787047451</div><div><strong>Platform:</strong> Kaggle Notebooks</div></div>
+
+<h2>Experiment 2A: Applying Data Operations on Different Datasets Using Kaggle</h2>
+<p><strong>Aim:</strong> To use Kaggle Notebooks and Python libraries such as Pandas, NumPy, Matplotlib, and Seaborn to load, inspect, clean, transform, analyze, and visualize different datasets. These five sub-experiments demonstrate data operations commonly required before machine-learning and deep-learning tasks.</p>
+<h3>Learning Objectives</h3>
+<ul><li>Attach public datasets to a Kaggle Notebook.</li><li>Load CSV datasets and inspect their structure using Pandas.</li><li>Identify and handle missing values and duplicate records.</li><li>Apply filtering, sorting, grouping, aggregation, and feature transformation.</li><li>Generate statistical summaries and visualizations.</li><li>Export a processed dataset for subsequent experiments.</li></ul>
+
+<h2>Before Starting: Kaggle Notebook and Dataset Setup</h2>
+<ol><li>Sign in at <code>https://www.kaggle.com/</code>.</li><li>Open Code and select New Notebook.</li><li>Use <strong>Add Input</strong> to search for and attach the dataset named in each sub-experiment.</li><li>Attached datasets are generally available under <code>/kaggle/input/</code>.</li><li>Run this cell to inspect exact file paths:</li></ol>
+<pre>import os
+for dirname, _, filenames in os.walk("/kaggle/input"):
+    for filename in filenames:
+        print(os.path.join(dirname, filename))</pre>
+<div class="note"><strong>Important:</strong> Kaggle dataset folder names and filenames can vary. Inspect the printed paths and replace each example path below with the exact path in your notebook. If a named dataset is unavailable, select a similar CSV dataset with the required columns.</div>
+
+<section class="sub">
+<div class="subhead"><span class="number">2A.1</span><h2>Loading and Exploring a Tabular Dataset – Titanic</h2></div>
+<p><strong>Aim:</strong> To load a tabular dataset and perform inspection, descriptive analysis, filtering, and sorting.</p>
+<p><strong>Suggested dataset:</strong> Titanic – Machine Learning from Disaster (usually includes <code>train.csv</code>).</p>
+<h3>Procedure</h3><ol><li>Attach the Titanic dataset through Add Input.</li><li>Identify the training CSV path from the file listing.</li><li>Load the CSV using Pandas.</li><li>Display the first and last records, dimensions, columns, data types, and descriptive statistics.</li><li>Filter adult passengers and sort records by fare.</li></ol>
+<h3>Python Code</h3>
+<pre>import pandas as pd
+
+# Replace with the exact path shown in Kaggle
+file_path = "/kaggle/input/titanic/train.csv"
+df = pd.read_csv(file_path)
+
+display(df.head())
+display(df.tail())
+print("Shape:", df.shape)
+print("Columns:", df.columns.tolist())
+print("Data types:\\n", df.dtypes)
+display(df.describe(include="all"))
+
+adults = df[df["Age"] >= 18]
+print("Adult passengers:", len(adults))
+
+sorted_fare = df.sort_values("Fare", ascending=False)
+display(sorted_fare[["Name", "Age", "Fare"]].head(10))</pre>
+<h3>Expected Observation</h3><p>Sample records, dimensions, data types, descriptive statistics, adult passenger records, and the ten highest-fare records are displayed.</p>
+<div class="result"><strong>Result:</strong> A tabular dataset is loaded and explored using Pandas inspection, filtering, and sorting operations.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">2A.2</span><h2>Handling Missing Values and Duplicate Records – Titanic</h2></div>
+<p><strong>Aim:</strong> To identify missing values and duplicate records and apply suitable data-cleaning operations.</p>
+<h3>Procedure</h3><ol><li>Load the Titanic training CSV.</li><li>Count missing values and calculate their percentage.</li><li>Count and remove duplicate rows.</li><li>Fill missing numerical values using the median.</li><li>Fill missing categorical values using the mode where available.</li><li>Verify missing-value counts after cleaning.</li></ol>
+<h3>Python Code</h3>
+<pre>import pandas as pd
+
+file_path = "/kaggle/input/titanic/train.csv"
+df = pd.read_csv(file_path)
+
+print("Missing values:\\n", df.isnull().sum())
+print("Missing percentage:\\n", (df.isnull().mean() * 100).round(2))
+print("Duplicate rows:", df.duplicated().sum())
+
+df = df.drop_duplicates().copy()
+
+# Median imputation for numerical columns
+for col in df.select_dtypes(include="number").columns:
+    df[col] = df[col].fillna(df[col].median())
+
+# Mode imputation for categorical columns
+for col in df.select_dtypes(include=["object", "category"]).columns:
+    modes = df[col].mode(dropna=True)
+    if not modes.empty:
+        df[col] = df[col].fillna(modes.iloc[0])
+
+print("Missing values after cleaning:\\n", df.isnull().sum())
+print("Cleaned shape:", df.shape)</pre>
+<h3>Expected Observation</h3><p>Missing-value counts are displayed before and after cleaning. Duplicate rows are counted and removed. Numerical missing values are filled with medians and categorical missing values with their most frequent values, where available.</p>
+<div class="note"><strong>Note:</strong> For predictive modelling, imputation values must be learned from training data only and then applied to validation/test data to avoid data leakage.</div>
+<div class="result"><strong>Result:</strong> Missing values and duplicate records are identified and handled using Pandas.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">2A.3</span><h2>Grouping, Aggregation, and Date Operations – Netflix Dataset</h2></div>
+<p><strong>Aim:</strong> To perform categorical grouping, aggregation, text inspection, and date-based analysis.</p>
+<p><strong>Suggested dataset:</strong> Netflix Movies and TV Shows (commonly contains <code>netflix_titles.csv</code>).</p>
+<h3>Procedure</h3><ol><li>Attach the Netflix titles dataset.</li><li>Load the CSV and inspect its columns.</li><li>Count Movies and TV Shows.</li><li>Group records by type and rating.</li><li>Convert <code>date_added</code> to datetime and extract the year.</li><li>Count titles added per year and inspect frequently listed countries.</li></ol>
+<h3>Python Code</h3>
+<pre>import pandas as pd
+
+file_path = "/kaggle/input/netflix-shows/netflix_titles.csv"
+df = pd.read_csv(file_path)
+
+display(df.head())
+print("Counts by type:\\n", df["type"].value_counts())
+
+if "rating" in df.columns:
+    summary = (df.groupby(["type", "rating"])
+                 .size().reset_index(name="title_count")
+                 .sort_values("title_count", ascending=False))
+    display(summary.head(15))
+
+df["date_added"] = pd.to_datetime(
+    df["date_added"].astype("string").str.strip(),
+    errors="coerce"
+)
+df["year_added"] = df["date_added"].dt.year
+
+year_counts = (df.groupby("year_added").size()
+                 .reset_index(name="number_of_titles")
+                 .sort_values("year_added"))
+display(year_counts.tail(15))
+
+if "country" in df.columns:
+    countries = (df["country"].dropna().str.split(",")
+                   .explode().str.strip().value_counts().head(10))
+    display(countries)</pre>
+<h3>Expected Observation</h3><p>Counts by content type, grouped content ratings, titles added by year, and the most frequently listed countries are displayed where those columns are available.</p>
+<div class="note"><strong>Note:</strong> Dataset versions may contain missing dates and multiple countries in one cell. Unparseable dates are represented as <code>NaT</code>.</div>
+<div class="result"><strong>Result:</strong> Grouping, aggregation, text splitting, and date conversion are performed on a real-world dataset.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">2A.4</span><h2>Statistical Analysis, Correlation, and Visualization – Mall Customers</h2></div>
+<p><strong>Aim:</strong> To calculate descriptive statistics, examine relationships among numerical variables, and generate visualizations.</p>
+<p><strong>Suggested dataset:</strong> Mall Customer Segmentation Data (commonly includes Age, Annual Income, Spending Score, and Gender).</p>
+<h3>Procedure</h3><ol><li>Attach and load the Mall Customer dataset.</li><li>Display descriptive statistics.</li><li>Calculate correlation among numerical columns.</li><li>Plot a correlation heatmap.</li><li>Create an age histogram, income-versus-spending scatter plot, and income box plot.</li></ol>
+<h3>Python Code</h3>
+<pre>import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+file_path = "/kaggle/input/mall-customers/Mall_Customers.csv"
+df = pd.read_csv(file_path)
+
+display(df.head())
+display(df.describe())
+
+numeric_df = df.select_dtypes(include="number")
+correlation = numeric_df.corr()
+display(correlation)
+
+plt.figure(figsize=(8, 5))
+sns.heatmap(correlation, annot=True, cmap="coolwarm", fmt=".2f")
+plt.title("Correlation Heatmap")
+plt.show()
+
+plt.figure(figsize=(7, 4))
+sns.histplot(data=df, x="Age", bins=15, kde=True)
+plt.title("Customer Age Distribution")
+plt.show()
+
+plt.figure(figsize=(7, 5))
+sns.scatterplot(data=df, x="Annual Income (k$)",
+                y="Spending Score (1-100)", hue="Gender")
+plt.title("Annual Income vs Spending Score")
+plt.show()
+
+plt.figure(figsize=(7, 4))
+sns.boxplot(data=df, y="Annual Income (k$)")
+plt.title("Annual Income Distribution")
+plt.show()</pre>
+<h3>Expected Observation</h3><p>Descriptive statistics, a correlation heatmap, age histogram, income-versus-spending scatter plot, and income box plot are generated. Students should describe patterns without assuming correlation proves causation.</p>
+<div class="note"><strong>Note:</strong> Column names can differ by dataset version. Inspect <code>df.columns</code> and update the code to match the attached CSV.</div>
+<div class="result"><strong>Result:</strong> Statistical summaries, correlation analysis, and visualizations are generated for a customer dataset.</div>
+</section>
+
+<section class="sub">
+<div class="subhead"><span class="number">2A.5</span><h2>Feature Encoding, Scaling, Train-Test Split, and Export – Iris</h2></div>
+<p><strong>Aim:</strong> To prepare a dataset for machine learning by separating features and target, encoding labels, scaling numerical features, splitting the data, and exporting a processed file.</p>
+<p><strong>Suggested dataset:</strong> Iris Species dataset (four numerical measurements and a species/target column).</p>
+<h3>Procedure</h3><ol><li>Attach the Iris CSV dataset and inspect its columns.</li><li>Identify the target label column.</li><li>Remove an identifier column if present and separate features from target.</li><li>Encode categorical target labels into numeric values.</li><li>Split the data into training and testing sets.</li><li>Fit StandardScaler on training features only and transform both sets.</li><li>Export a processed training-set file to <code>/kaggle/working/</code>.</li></ol>
+<h3>Python Code</h3>
+<pre>import pandas as pd
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.model_selection import train_test_split
+
+file_path = "/kaggle/input/iris/Iris.csv"
+df = pd.read_csv(file_path)
+display(df.head())
+print("Columns:", df.columns.tolist())
+
+# Adjust target column name if needed
+target_candidates = ["Species", "species", "variety", "target"]
+target_col = next((c for c in target_candidates if c in df.columns), None)
+if target_col is None:
+    raise ValueError("Target column not found. Set target_col manually.")
+
+drop_cols = [target_col]
+for col in ["Id", "ID", "id"]:
+    if col in df.columns:
+        drop_cols.append(col)
+
+X = df.drop(columns=drop_cols).select_dtypes(include="number")
+y = LabelEncoder().fit_transform(df[target_col].astype(str))
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+print("Train shape:", X_train_scaled.shape)
+print("Test shape:", X_test_scaled.shape)
+
+# Save scaled training features and their labels
+train_output = pd.DataFrame(X_train_scaled, columns=X.columns)
+train_output["target_encoded"] = y_train
+output_path = "/kaggle/working/iris_train_processed.csv"
+train_output.to_csv(output_path, index=False)
+print("Saved:", output_path)</pre>
+<h3>Expected Observation</h3><p>Target labels are encoded, numerical features are standardized, and train/test arrays are created. The processed training CSV is saved in the Kaggle working directory and can be downloaded from the notebook's Output/Files area after saving a notebook version.</p>
+<div class="note"><strong>Important:</strong> The scaler is fitted only on training data and then applied to test data. This avoids test-data leakage. The exported file contains only the processed training partition.</div>
+<div class="result"><strong>Result:</strong> Feature scaling, label encoding, train-test splitting, and CSV export are completed for the Iris dataset.</div>
+</section>
+
+<h2>Common Kaggle Dataset Operations – Quick Reference</h2>
+<table><thead><tr><th>Operation</th><th>Command</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Load CSV</td><td><code>pd.read_csv(path)</code></td><td>Read a CSV dataset</td></tr>
+<tr><td>Inspect records</td><td><code>df.head()</code>, <code>df.tail()</code></td><td>View sample rows</td></tr>
+<tr><td>Dimensions</td><td><code>df.shape</code></td><td>Find rows and columns</td></tr>
+<tr><td>Missing values</td><td><code>df.isnull().sum()</code></td><td>Count missing entries</td></tr>
+<tr><td>Remove duplicates</td><td><code>df.drop_duplicates()</code></td><td>Remove repeated rows</td></tr>
+<tr><td>Filter rows</td><td><code>df[df["Age"] &gt; 18]</code></td><td>Select matching records</td></tr>
+<tr><td>Group and aggregate</td><td><code>df.groupby("type").size()</code></td><td>Summarize categories</td></tr>
+<tr><td>Correlation</td><td><code>df.corr(numeric_only=True)</code></td><td>Measure linear association</td></tr>
+<tr><td>Export CSV</td><td><code>df.to_csv(path, index=False)</code></td><td>Save processed data</td></tr>
+</tbody></table>
+
+<h2>Consolidated Verification Checklist</h2>
+<table><thead><tr><th>Sub-experiment</th><th>Verification evidence</th><th>Completed</th></tr></thead><tbody>
+<tr><td>2A.1 Titanic exploration</td><td>Dataset loaded, inspected, filtered, and sorted</td><td>☐</td></tr>
+<tr><td>2A.2 Data cleaning</td><td>Missing values and duplicates handled</td><td>☐</td></tr>
+<tr><td>2A.3 Netflix operations</td><td>Grouping, aggregation, and date analysis performed</td><td>☐</td></tr>
+<tr><td>2A.4 Mall customers analysis</td><td>Statistics, correlation, and plots generated</td><td>☐</td></tr>
+<tr><td>2A.5 Iris preprocessing</td><td>Encoding, scaling, splitting, and CSV export completed</td><td>☐</td></tr>
+</tbody></table>
+
+<h2>Conclusion</h2>
+<p>In this experiment, different datasets were processed using Kaggle Notebooks and Python data-science libraries. Students performed dataset loading, inspection, filtering, sorting, missing-value treatment, duplicate removal, grouping, aggregation, date processing, statistical analysis, visualization, feature encoding, scaling, train-test splitting, and data export. These operations form an essential foundation for preparing datasets for machine-learning and deep-learning models.</p>
+
+<h3>Suggested Viva-Voce Questions</h3>
+<ol><li>What is a Kaggle Notebook?</li><li>How do you attach a dataset to a Kaggle Notebook?</li><li>Where are attached datasets stored?</li><li>What is a Pandas DataFrame?</li><li>What is the difference between <code>head()</code> and <code>tail()</code>?</li><li>How do you identify missing values?</li><li>What is the difference between dropping and imputing missing values?</li><li>What is a duplicate record?</li><li>What is the purpose of <code>groupby()</code>?</li><li>What is the difference between correlation and causation?</li><li>What is the purpose of a histogram and a box plot?</li><li>What is categorical encoding?</li><li>Why is feature scaling required?</li><li>Why should a scaler be fitted only on training data?</li><li>What is the purpose of a train-test split?</li><li>How can a processed CSV be saved in Kaggle?</li></ol>
+
+<div class="sign"><div><strong>Faculty</strong><br>Professor Dr. Nitin Mishra<br>Contact: 8787047451</div><div><strong>Student Record</strong><br>Name: __________________________<br>Roll No.: ________________________<br>Kaggle Notebook URL: ________________________<br>Date: ___________________________</div></div>
+<div class="footer">Deep Learning Laboratory | Subject Code: 303105346 | Experiment 2A | Kaggle Edition</div>
+</main></body></html>
