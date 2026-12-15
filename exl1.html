@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture Notes: Using Kaggle for Machine Learning and Deep Learning</title>
+<style>
+:root{--ink:#172033;--muted:#526078;--line:#d8deea;--accent:#2457a7;--pale:#eef4ff}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;line-height:1.62;color:var(--ink);margin:0;background:#f4f6fa}
+.page{max-width:980px;margin:28px auto;background:white;padding:42px 54px;box-shadow:0 4px 22px #18243a12}
+header{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:28px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px;color:#132b50}
+.subtitle{color:var(--muted);margin:0}
+h2{font-size:22px;color:#173e75;margin-top:34px;border-bottom:1px solid var(--line);padding-bottom:7px}
+h3{font-size:17px;color:#234d82;margin-top:22px}
+p{margin:9px 0}
+ul,ol{padding-left:24px}
+li{margin:5px 0}
+code{font-family:Consolas,monospace;background:#f0f2f6;padding:2px 5px;border-radius:4px}
+pre{background:#111c2e;color:#e9f0ff;padding:16px;border-radius:8px;overflow:auto;line-height:1.5}
+pre code{background:transparent;color:inherit;padding:0}
+.callout{background:var(--pale);border-left:4px solid var(--accent);padding:12px 16px;margin:16px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:14px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#edf2fa}
+.small{font-size:13px;color:var(--muted)}
+button{position:fixed;right:24px;top:20px;background:var(--accent);color:white;border:0;border-radius:6px;padding:11px 18px;font-size:14px;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:14px;color:var(--muted);font-size:13px}
+@media(max-width:700px){.page{margin:0;padding:24px 18px}button{position:static;margin:14px}}
+@media print{
+ body{background:white}.page{max-width:none;margin:0;padding:12mm;box-shadow:none}
+ button{display:none}h2,h3{break-after:avoid}pre,table,.callout{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<button onclick="window.print()">Print / Save as PDF</button>
+<main class="page">
+<header>
+<h1>Lecture Notes: Using Kaggle for Machine Learning and Deep Learning</h1>
+<p class="subtitle">A practical guide to datasets, notebooks, competitions, data handling, model evaluation and reproducible experiments</p>
+<p class="small">Prepared for classroom learning | Professor: Dr. Nitin Mishra</p>
+</header>
+
+<h2>Learning outcomes</h2>
+<p>After studying these notes, students should be able to:</p>
+<ul>
+<li>Explain the role of Kaggle in machine learning and data science.</li>
+<li>Create and use a cloud-based Kaggle Notebook.</li>
+<li>Find datasets and attach them as notebook inputs.</li>
+<li>Load and inspect CSV data using Pandas.</li>
+<li>Understand competitions, prediction submissions and leaderboards.</li>
+<li>Explain train-test splitting, GPU acceleration and overfitting.</li>
+<li>Save notebook versions and follow reproducible and safe sharing practices.</li>
+</ul>
+
+<h2>1. Introduction to Kaggle</h2>
+<p><strong>Kaggle</strong> is an online platform used by the data science and machine learning community. It brings together datasets, cloud-based coding notebooks, machine learning competitions and a community where users can share their work.</p>
+<h3>1.1 Main uses of Kaggle</h3>
+<ul>
+<li><strong>Datasets:</strong> Discover and use datasets shared by individuals, organizations and the community.</li>
+<li><strong>Notebooks:</strong> Write and execute Python code in an online computational environment.</li>
+<li><strong>Competitions:</strong> Solve defined prediction problems and compare model performance using an evaluation metric.</li>
+<li><strong>Learning and collaboration:</strong> Read public notebooks, learn from implementations and share experiments.</li>
+</ul>
+<div class="callout"><strong>Remember:</strong> Kaggle is not only a place to download datasets. It also provides an environment to analyse data, train models, evaluate predictions and share reproducible work.</div>
+
+<h2>2. Kaggle Notebooks</h2>
+<p>A <strong>Kaggle Notebook</strong> is a cloud-based environment in which a user can write and run code. It is similar in workflow to a Jupyter Notebook and supports code cells, text/Markdown cells, outputs and visualizations.</p>
+<h3>2.1 Why use a cloud notebook?</h3>
+<ul>
+<li>Work through a web browser without configuring the complete local environment.</li>
+<li>Use supported computing resources provided by the platform.</li>
+<li>Keep code, explanations, outputs and visualizations together.</li>
+<li>Share a notebook with other learners or collaborators.</li>
+</ul>
+<h3>2.2 Common language</h3>
+<p>Python is the most commonly used language in Kaggle machine learning notebooks. Python has a large ecosystem of libraries for data handling, visualization and model development.</p>
+<h3>2.3 Typical notebook workflow</h3>
+<ol>
+<li>Open Kaggle and sign in.</li>
+<li>Open the Code/Notebooks area and create a new notebook.</li>
+<li>Attach the required dataset through the notebook's Input area.</li>
+<li>Write code in cells and execute the cells.</li>
+<li>Inspect outputs, correct errors and improve the analysis.</li>
+<li>Save or commit a notebook version when a meaningful stage is complete.</li>
+</ol>
+
+<h2>3. Kaggle Datasets and Adding Input</h2>
+<p><strong>Kaggle Datasets</strong> is the area where users can discover datasets. A dataset may contain CSV files, images, text, audio or other data formats.</p>
+<h3>3.1 Add Input</h3>
+<p>The <strong>Add Input</strong> option in a notebook attaches a dataset or another supported input resource to that notebook. Once attached, the resource becomes available through the notebook's mounted input directory.</p>
+<h3>3.2 Accessing an attached dataset</h3>
+<p>In many Kaggle notebooks, attached resources are available under <code>/kaggle/input/</code>. The exact subfolder and filename depend on the dataset.</p>
+<pre><code>import os
+
+for folder, subfolders, files in os.walk("/kaggle/input"):
+    print("Folder:", folder)
+    for filename in files:
+        print("  ", filename)</code></pre>
+<div class="callout"><strong>Important:</strong> Do not assume that every dataset has the same folder name or file name. Inspect the mounted input directory first, then use the exact path shown.</div>
+
+<h2>4. Working with CSV Data Using Pandas</h2>
+<p><strong>Pandas</strong> is a Python library commonly used to load, inspect, clean and manipulate tabular data. Its central data structure is the <code>DataFrame</code>, which stores data in rows and columns.</p>
+<h3>4.1 Import Pandas and load a CSV file</h3>
+<pre><code>import pandas as pd
+
+file_path = "/kaggle/input/dataset-folder/data.csv"
+df = pd.read_csv(file_path)
+
+print(df.head())</code></pre>
+<p><code>pd.read_csv()</code> reads a comma-separated values file and returns a DataFrame.</p>
+<h3>4.2 Inspect the first five rows</h3>
+<pre><code>df.head()</code></pre>
+<p><code>df.head()</code> displays the first five rows by default. To display a different number, pass it as an argument, for example <code>df.head(10)</code>.</p>
+<h3>4.3 Other useful inspection commands</h3>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>df.head()</code></td><td>Display the first five rows by default.</td></tr>
+<tr><td><code>df.tail()</code></td><td>Display the last five rows by default.</td></tr>
+<tr><td><code>df.shape</code></td><td>Return the number of rows and columns.</td></tr>
+<tr><td><code>df.info()</code></td><td>Show column names, data types and non-null counts.</td></tr>
+<tr><td><code>df.describe()</code></td><td>Summarize numerical columns statistically.</td></tr>
+<tr><td><code>df.isnull().sum()</code></td><td>Count missing values in each column.</td></tr>
+<tr><td><code>df.columns</code></td><td>Display column names.</td></tr>
+</table>
+<div class="callout"><strong>Quiz focus:</strong> For a DataFrame named <code>df</code>, the statement <code>df.head()</code> is commonly used to inspect its first five rows.</div>
+
+<h2>5. Kaggle Competitions</h2>
+<p>A <strong>Kaggle competition</strong> presents a defined data science or prediction task. Participants build solutions and submit predictions. Submissions are evaluated using the metric specified by the competition.</p>
+<h3>5.1 Typical competition components</h3>
+<ul>
+<li><strong>Problem description:</strong> Explains the task, rules and evaluation process.</li>
+<li><strong>Training data:</strong> Usually includes input features and the target values needed for model training.</li>
+<li><strong>Test data:</strong> Contains records for which participants must generate predictions.</li>
+<li><strong>Evaluation metric:</strong> Defines how predictions are scored.</li>
+<li><strong>Sample submission:</strong> Demonstrates the expected submission structure.</li>
+<li><strong>Leaderboard:</strong> Displays participant rankings and scores.</li>
+</ul>
+<h3>5.2 Prediction submission file</h3>
+<p>In many prediction competitions, participants submit a file containing predictions in the required format, often a CSV file. It is not normally a screenshot of the notebook.</p>
+<h3>5.3 Why inspect the sample submission?</h3>
+<p>The sample submission helps identify the required column names, row structure and prediction format. Matching this format is essential for a valid submission. It does not provide the hidden test labels.</p>
+<pre><code># Example: create a prediction submission
+submission = pd.DataFrame({
+    "id": test_ids,
+    "target": predictions
+})
+
+submission.to_csv("submission.csv", index=False)</code></pre>
+<p class="small">This is an illustrative example. Replace <code>id</code>, <code>target</code>, <code>test_ids</code> and <code>predictions</code> with the exact fields and variables required by the competition.</p>
+<h3>5.4 Leaderboard</h3>
+<p>A competition leaderboard shows the ranking and scores of participant submissions. A higher or lower score is better depending on the evaluation metric. Always read the metric definition before interpreting a score.</p>
+
+<h2>6. Train-Test Split and Model Generalization</h2>
+<p>Machine learning models should be evaluated on data that was not used to fit the model. A <strong>train-test split</strong> separates available labelled data into training and testing subsets.</p>
+<ul>
+<li><strong>Training set:</strong> Used by the learning algorithm to estimate model parameters.</li>
+<li><strong>Test set:</strong> Used to estimate how well the trained model performs on unseen examples.</li>
+</ul>
+<pre><code>from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.20,
+    random_state=42
+)</code></pre>
+<p>In this example, 20% of the supplied data is assigned to the test subset. The remaining 80% is used for training. The split ratio should be selected according to the dataset size and problem.</p>
+<h3>6.1 Generalization</h3>
+<p><strong>Generalization</strong> is the ability of a trained model to perform well on new, unseen data drawn from the intended problem setting. Good training performance alone does not prove that a model generalizes well.</p>
+
+<h2>7. GPU and Accelerators in Kaggle</h2>
+<p>A <strong>GPU (Graphics Processing Unit)</strong> can perform many numerical operations in parallel. Deep learning involves large numbers of tensor operations, so a GPU can accelerate many neural-network computations compared with CPU-only execution.</p>
+<h3>7.1 Enabling an accelerator</h3>
+<p>For supported workloads, a user may select an accelerator such as a GPU in the notebook settings. Availability, model type, memory requirements and platform limits affect whether the accelerator is useful.</p>
+<h3>7.2 What a GPU does not guarantee</h3>
+<ul>
+<li>It does not automatically correct model errors.</li>
+<li>It does not remove the need for training data.</li>
+<li>It does not guarantee a better leaderboard score.</li>
+<li>It does not make every program faster; the workload must benefit from parallel computation.</li>
+</ul>
+<div class="callout"><strong>Key idea:</strong> A GPU can reduce computation time for many deep learning workloads, but model quality still depends on data, architecture, training procedure and evaluation.</div>
+
+<h2>8. Saving and Committing Notebook Versions</h2>
+<p>Saving or committing a notebook version preserves a particular state of the notebook. A committed version can help retain code, outputs and the record of an experiment.</p>
+<h3>8.1 Why versions matter</h3>
+<ul>
+<li>Preserve a useful stage of work.</li>
+<li>Compare changes between experiments.</li>
+<li>Help reproduce a previous run.</li>
+<li>Provide a stable version to share or refer to.</li>
+</ul>
+<p>A saved version is most useful when the notebook records its dataset inputs, preprocessing steps, model settings and evaluation results.</p>
+
+<h2>9. Internet Access in Kaggle Notebooks</h2>
+<p>A Kaggle Notebook may not be able to access external websites or download resources if internet access is disabled in its settings or restricted by the execution environment.</p>
+<ul>
+<li>Check the notebook's internet setting when an external download fails.</li>
+<li>Do not assume that a failed request means Python or Pandas cannot use networks.</li>
+<li>When internet access is unavailable, attach the required dataset or resource through the supported input mechanism.</li>
+<li>Follow competition rules and platform policies when accessing external data.</li>
+</ul>
+
+<h2>10. Reproducible Machine Learning Experiments</h2>
+<p><strong>Reproducibility</strong> means that an experiment is documented well enough for the same procedure to be repeated and its results meaningfully checked.</p>
+<h3>10.1 Good practices</h3>
+<ul>
+<li>Record the dataset and its version.</li>
+<li>Record preprocessing steps and feature selection.</li>
+<li>Record model architecture, hyperparameters and training settings.</li>
+<li>Set random seeds where appropriate.</li>
+<li>Save notebook versions and important outputs.</li>
+<li>Record evaluation metrics and validation approach.</li>
+</ul>
+<pre><code>import random
+import numpy as np
+
+SEED = 42
+random.seed(SEED)
+np.random.seed(SEED)
+
+# For a supported ML framework, set its seed too.
+# Example for TensorFlow:
+import tensorflow as tf
+tf.random.set_seed(SEED)</code></pre>
+<p>A random seed helps control sources of randomness, making results more repeatable. It does not guarantee identical results in every environment because hardware, software versions and nondeterministic operations may also affect execution.</p>
+
+<h2>11. Detecting Overfitting</h2>
+<p><strong>Overfitting</strong> occurs when a model learns the training data too closely, including noise or accidental patterns, and performs less effectively on new data.</p>
+<h3>11.1 Monitor training and validation performance</h3>
+<p>During deep learning training, monitor training and validation loss or other relevant metrics across epochs.</p>
+<table>
+<tr><th>Observed pattern</th><th>Possible interpretation</th></tr>
+<tr><td>Training and validation loss both decrease</td><td>The model may be learning useful patterns.</td></tr>
+<tr><td>Training loss decreases but validation loss begins increasing</td><td>A common warning sign of overfitting.</td></tr>
+<tr><td>Both training and validation performance remain poor</td><td>The model may be underfitting, or the setup/data may need review.</td></tr>
+</table>
+<p>An <strong>epoch</strong> is one complete pass through the training dataset. Plotting metrics across epochs helps identify when validation performance stops improving.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+plt.plot(history.history["loss"], label="Training loss")
+plt.plot(history.history["val_loss"], label="Validation loss")
+plt.xlabel("Epoch")
+plt.ylabel("Loss")
+plt.legend()
+plt.show()</code></pre>
+<h3>11.1 Common ways to reduce overfitting</h3>
+<ul>
+<li>Use more representative training data when available.</li>
+<li>Apply suitable data augmentation for image or other supported data.</li>
+<li>Use regularization such as dropout or weight decay.</li>
+<li>Reduce model complexity when appropriate.</li>
+<li>Use early stopping based on validation performance.</li>
+</ul>
+
+<h2>12. Sharing a Kaggle Notebook Safely</h2>
+<p>Before sharing a notebook publicly, verify that it is understandable, executable and safe for others to view.</p>
+<ul>
+<li>Check that the notebook runs from beginning to end in a clean session.</li>
+<li>Ensure that required datasets and inputs are attached and accessible to intended readers.</li>
+<li>Remove passwords, API keys, access tokens and other private credentials.</li>
+<li>Explain the workflow using Markdown headings and comments.</li>
+<li>State important assumptions, software dependencies and evaluation results.</li>
+<li>Check that sharing the notebook and its data is permitted.</li>
+</ul>
+<div class="callout"><strong>Security reminder:</strong> Never place personal passwords or private API credentials directly in publicly shared code cells or notebook outputs.</div>
+
+<h2>13. End-to-End Kaggle Workflow: Quick Recap</h2>
+<ol>
+<li>Choose a problem and locate a suitable dataset.</li>
+<li>Create a Kaggle Notebook and attach the dataset using Add Input.</li>
+<li>Inspect files and load the data with Pandas.</li>
+<li>Explore and preprocess the data.</li>
+<li>Separate training and testing data appropriately.</li>
+<li>Build and train a machine learning or deep learning model.</li>
+<li>Monitor training and validation performance to detect overfitting.</li>
+<li>Generate predictions and prepare the required submission file.</li>
+<li>Evaluate the submission using the competition metric and leaderboard.</li>
+<li>Record settings, save a notebook version and share safely.</li>
+</ol>
+
+<h2>14. Important Terms</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Kaggle Dataset</td><td>A collection of data made available for analysis or modelling.</td></tr>
+<tr><td>Kaggle Notebook</td><td>A cloud-based environment for writing and running code.</td></tr>
+<tr><td>Add Input</td><td>Attaches a dataset or supported resource to a notebook.</td></tr>
+<tr><td>DataFrame</td><td>A two-dimensional labelled tabular data structure in Pandas.</td></tr>
+<tr><td>Competition</td><td>A defined prediction task evaluated using a specified metric.</td></tr>
+<tr><td>Submission file</td><td>A file containing predictions in the required competition format.</td></tr>
+<tr><td>Leaderboard</td><td>A ranking and score display for participant submissions.</td></tr>
+<tr><td>Train-test split</td><td>Division of data for model fitting and evaluation.</td></tr>
+<tr><td>GPU</td><td>A processor suited to parallel computation, often useful in deep learning.</td></tr>
+<tr><td>Reproducibility</td><td>The ability to repeat and verify an experiment using documented steps.</td></tr>
+<tr><td>Overfitting</td><td>When a model fits training data too closely and generalizes poorly.</td></tr>
+<tr><td>Epoch</td><td>One complete pass through the training dataset.</td></tr>
+</table>
+
+<h2>15. Review Questions</h2>
+<ol>
+<li>What are the three major ways Kaggle supports machine learning learners?</li>
+<li>What is a Kaggle Notebook, and why is it called a cloud-based environment?</li>
+<li>What is the purpose of the Add Input option?</li>
+<li>How can you inspect the first five rows of a Pandas DataFrame?</li>
+<li>What information can be obtained from a competition's sample submission file?</li>
+<li>What does a competition leaderboard display?</li>
+<li>Why do we split data into training and testing subsets?</li>
+<li>How can a GPU help a deep learning workload?</li>
+<li>Why should experiment parameters and notebook versions be recorded?</li>
+<li>Which training and validation trends may indicate overfitting?</li>
+<li>Why might internet access be unavailable in a Kaggle Notebook?</li>
+<li>What security checks should be completed before making a notebook public?</li>
+</ol>
+
+<h2>16. Practical Classroom Exercise</h2>
+<p><strong>Objective:</strong> Load and inspect a CSV dataset in a Kaggle Notebook.</p>
+<ol>
+<li>Open a new Kaggle Notebook.</li>
+<li>Use Add Input to attach a CSV dataset.</li>
+<li>Import Pandas and locate the CSV file under <code>/kaggle/input/</code>.</li>
+<li>Load the file into a DataFrame using <code>pd.read_csv()</code>.</li>
+<li>Display the first five rows using <code>df.head()</code>.</li>
+<li>Display the dimensions using <code>df.shape</code>.</li>
+<li>Inspect data types and missing values using <code>df.info()</code> and <code>df.isnull().sum()</code>.</li>
+<li>Save a notebook version and write a short Markdown summary of your observations.</li>
+</ol>
+
+<footer>
+<p><strong>Course support material:</strong> Using Kaggle for Machine Learning and Deep Learning</p>
+<p>These notes follow the topics covered in the corresponding 20-question practice quiz. Platform interface labels and available computing resources may change over time.</p>
+</footer>
+</main>
+</body>
+</html>
